@@ -1,4 +1,5 @@
 # Mobile attention revision
+- [x] Replace the daytime-choice photos, add the bunk-bed choice and place the all-models action in the desktop three-column grid.
 - [x] Build the complete dedicated `/milano/letti-a-scomparsa/` category page with real products, project form, showroom, FAQs and mobile conversion paths.
 - [x] Show only the first reason in "Cinque ragioni solide", with an inviting accordion for the other four.
 - [x] Turn the "read all reviews" line into a convincing button.

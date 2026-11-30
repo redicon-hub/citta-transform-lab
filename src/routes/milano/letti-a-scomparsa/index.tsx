@@ -21,13 +21,19 @@ import {
 } from "@/components/category-shell";
 import { WallBedHero } from "@/components/wall-bed-hero";
 import { WallBedCatalog } from "@/components/wall-bed-catalog";
+import { Button } from "@/components/ui/button";
 import { selectWallBedSubcategory } from "@/data/site-categories";
 import showroomImage from "@/assets/showroom-arredo-salvaspazio-600mq-corsico-milano.webp.asset.json";
+import daySofa from "@/assets/letto_a_scomparsa_con_divano.jpeg.asset.json";
+import dayDesk from "@/assets/letto_a_scomparsa_con_scrivania.jpeg.asset.json";
+import dayTable from "@/assets/letto_a_scomparsa_con_tavolo.jpeg.asset.json";
+import dayLibrary from "@/assets/letto_a_scomparsa_con_libreria.jpeg.asset.json";
+import dayBunk from "@/assets/letto_a_scomparsa_a_castello_per_camerette.jpeg.asset.json";
 
 const SITE = "https://artigianiincitta.it";
 const PAGE_PATH = "/milano/letti-a-scomparsa/";
 const PAGE_URL = `https://artigianiincitta.red-icon.dev${PAGE_PATH}`;
-const HERO_IMAGE = `${SITE}/wp-content/uploads/2026/03/letto-a-scomparsa-su-misura-novera-materasso-alto.jpg`;
+const HERO_IMAGE = `${SITE}/wp-content/uploads/2026/11/letto-a-scomparsa-penelope-con-divano-materasso-alto-chiuso.webp`;
 
 const configurations = [
   {
@@ -200,25 +206,31 @@ function DayUse() {
       label: "Divano",
       text: "Un living con una seduta vera, che di notte diventa camera.",
       slug: "letti-a-scomparsa-con-divano",
-      image: `${SITE}/wp-content/uploads/2024/09/letti-a-scomparsa-con-divano.jpg`,
+      image: daySofa.url,
     },
     {
       label: "Scrivania",
       text: "Lavori o studi nella stessa stanza in cui dormi.",
       slug: "letti-a-scomparsa-con-scrivania",
-      image: `${SITE}/wp-content/uploads/2024/09/letti-a-scomparsa-con-scrivania.jpg`,
+      image: dayDesk.url,
     },
     {
       label: "Tavolo",
       text: "Pranzi e cene sulla parete che la sera si apre.",
       slug: "letti-a-scomparsa-con-tavolo",
-      image: `${SITE}/wp-content/uploads/2024/09/letti-a-scomparsa-con-tavolo.jpeg`,
+      image: dayTable.url,
     },
     {
       label: "Libreria e armadio",
       text: "Contenimento e libri attorno al letto, centro stanza libero.",
       slug: "armadio-con-letto-a-scomparsa",
-      image: `${SITE}/wp-content/uploads/2022/01/armadio-con-letto-a-scomparsa-vedano-al-lambro-componibile-su-misura-con-armadi-librerie-scrivania-t.jpg`,
+      image: dayLibrary.url,
+    },
+    {
+      label: "Cameretta e castello",
+      text: "Spazio per giocare e studiare, due letti quando servono.",
+      slug: "castello",
+      image: dayBunk.url,
     },
   ];
   return (
@@ -233,47 +245,48 @@ function DayUse() {
           title="Di giorno, cosa ci farai?"
           text="Scegli come userai la stanza quando il letto è chiuso: ti mostriamo subito i modelli giusti."
         />
-        <div className="mt-10 grid grid-cols-2 gap-3 md:mt-14 md:grid-cols-4 md:gap-6">
+        <div className="mt-10 grid grid-cols-2 gap-3 md:mt-14 md:grid-cols-3 md:gap-6">
           {options.map((o, i) => (
-            <button
+            <Button
               key={o.slug}
               type="button"
+              variant="ghost"
               onClick={() => selectWallBedSubcategory(o.slug)}
-              className="group relative flex aspect-[3/4] flex-col justify-end overflow-hidden bg-ink text-left text-warm-cream md:aspect-[4/5]"
+              className={`group relative flex h-auto min-w-0 aspect-[4/5] flex-col items-stretch justify-end overflow-hidden rounded-none bg-ink p-0 text-left whitespace-normal text-warm-cream hover:bg-ink hover:text-warm-cream ${i === 4 ? "md:order-6" : ""}`}
             >
               <img
                 src={o.image}
                 alt=""
                 loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 motion-reduce:transition-none group-hover:scale-105 motion-reduce:group-hover:scale-100"
               />
-              <span className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
+              <span className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 via-40% to-transparent" />
               <span className="relative p-4 md:p-7">
                 <span className="block text-[10px] uppercase tracking-[0.2em] text-warm-cream/60">
                   0{i + 1}
                 </span>
-                <span className="mt-2 block font-display text-2xl font-light md:text-4xl">
+                <span className="mt-2 block font-display text-xl font-light leading-tight tracking-normal md:text-4xl">
                   {o.label}
                 </span>
                 <span className="mt-2 hidden text-sm font-light leading-relaxed text-warm-cream/75 md:block">
                   {o.text}
                 </span>
-                <span className="mt-4 inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.16em]">
+                <span className="mt-3 inline-flex items-center gap-2 text-[9px] uppercase tracking-normal md:mt-4 md:text-[10px]">
                   Vedi i modelli{" "}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </span>
               </span>
-            </button>
+            </Button>
           ))}
-        </div>
-        <div className="mt-8 flex justify-center">
-          <button
+          <Button
             type="button"
             onClick={() => selectWallBedSubcategory("tutti")}
-            className="inline-flex items-center gap-3 bg-ink px-8 py-4 text-xs font-medium uppercase tracking-[0.18em] text-warm-cream transition-colors hover:bg-warm-clay"
+            className="group flex h-auto min-w-0 aspect-[4/5] flex-col gap-4 rounded-none bg-ink px-3 py-4 text-center whitespace-normal text-warm-cream shadow-none hover:bg-warm-clay md:order-5 md:gap-6 md:p-7"
           >
-            Visualizza tutti i modelli <ArrowRight className="h-4 w-4" />
-          </button>
+            <span className="hidden text-xs font-normal uppercase tracking-normal text-warm-cream/70 md:block">Ogni modo di vivere lo spazio</span>
+            <span className="max-w-64 font-display text-xl font-light leading-tight tracking-normal md:text-4xl">Visualizza tutti i modelli</span>
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-warm-cream/40 md:h-12 md:w-12"><ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
+          </Button>
         </div>
       </div>
     </section>
