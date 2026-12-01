@@ -1,3 +1,9 @@
+# Current product-page revision
+- [x] Add shared conditions and guarantees boxes to the Roma and Ellington product pages.
+- [x] Add the current Google reviews strip to both product pages.
+- [x] Add purchase, expert, phone and WhatsApp actions below each price, plus a bottom inquiry form.
+- [x] Verify both product pages on desktop and mobile, including the expert-form anchor.
+
 # Mobile attention revision
 - [x] Replace the daytime-choice photos, add the bunk-bed choice and place the all-models action in the desktop three-column grid.
 - [x] Build the complete dedicated `/milano/letti-a-scomparsa/` category page with real products, project form, showroom, FAQs and mobile conversion paths.

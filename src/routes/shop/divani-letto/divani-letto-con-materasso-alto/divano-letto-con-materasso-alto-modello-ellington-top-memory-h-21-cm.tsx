@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Check, ShieldCheck, Star, Truck, RotateCcw, Store } from "lucide-react";
+import { Check, Star } from "lucide-react";
 import {
   CategoryCta,
   CategoryFooter,
@@ -10,6 +10,12 @@ import {
   PHONE_HREF,
   WHATSAPP_HREF,
 } from "@/components/category-shell";
+import {
+  ProductAssurances,
+  ProductInquirySection,
+  ProductPurchaseActions,
+  ProductReviewsStrip,
+} from "@/components/product-support";
 import { cn } from "@/lib/utils";
 import {
   ELLINGTON_FROM,
@@ -75,12 +81,14 @@ function ProductPage() {
   const c = normalizeEllington(config);
   const set = (patch: Partial<EllingtonConfig>) => setConfig((prev) => normalizeEllington({ ...prev, ...patch }));
   const total = ellingtonTotal(c);
+  const configuration = `${ellSizes.find((s) => s.id === c.size)?.label ?? "Ellington"}${ellingtonLines(c).map((line) => ` · ${line.label}`).join("")} · Totale ${euro.format(total)}`;
 
   return (
     <div className="bg-background pb-[calc(76px+env(safe-area-inset-bottom))] text-foreground md:pb-0">
       <CategoryHeader categoryLabel="Divani letto" />
       <main className="pt-[133px] md:pt-[129px]">
         <Intro total={total} />
+        <ProductReviewsStrip />
         <section id="configuratore" className="scroll-mt-36 border-t border-border bg-secondary/40 px-6 py-16 md:scroll-mt-40 md:px-16 md:py-24">
           <div className="mx-auto max-w-[1400px]">
             <div className="text-eyebrow text-warm-clay">— Configuratore</div>
@@ -95,6 +103,7 @@ function ProductPage() {
           </div>
         </section>
         <Details />
+        <ProductInquirySection productName="il divano letto Ellington" configuration={configuration} />
       </main>
       <div className="fixed inset-x-0 bottom-[calc(76px+env(safe-area-inset-bottom))] z-30 flex items-center justify-between border-t border-border bg-background/95 px-5 py-3 backdrop-blur md:hidden">
         <div>
@@ -151,16 +160,8 @@ function Intro({ total }: { total: number }) {
           <p className="mt-6 text-base font-light leading-relaxed text-muted-foreground">
             Grazie al materasso alto 21 o 25 cm, Ellington offre il supporto giusto per dormire bene ogni notte. Si apre in pochi secondi con il meccanismo Lampolet, senza togliere i cuscini, ed è completamente sfoderabile.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <CategoryCta href="#configuratore" tone="dark">Configura il tuo Ellington</CategoryCta>
-            <CategoryCta href={WHATSAPP_HREF} tone="outline">Chiedi a un artigiano</CategoryCta>
-          </div>
-          <ul className="mt-10 grid grid-cols-2 gap-4 text-xs text-muted-foreground">
-            {[[Truck, "Spedizione gratuita in Italia sopra 2.500 €"], [RotateCcw, "14 giorni soddisfatti o rimborsati"], [ShieldCheck, "2 anni di garanzia"], [Store, "Provalo nello showroom di 600 m²"]].map(([Icon, t]) => {
-              const I = Icon as typeof Truck;
-              return <li key={t as string} className="flex items-start gap-2"><I className="mt-0.5 h-4 w-4 shrink-0 text-warm-clay" />{t as string}</li>;
-            })}
-          </ul>
+          <ProductPurchaseActions productName="il divano letto Ellington" liveUrl={LIVE_URL} />
+          <ProductAssurances />
         </div>
       </div>
     </section>
