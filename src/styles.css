@@ -214,8 +214,6 @@
     min-height: 460px;
     scroll-margin-top: 133px;
   }
-  /* Mobile only: the showroom video comes right after the slide, above Black Friday. */
-  #black-friday { order: 2; }
   #progetti { order: 3; }
   #perche { order: 4; padding-top: 0; padding-bottom: 0; }
   #catalogo { order: 5; }
