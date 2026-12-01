@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MilanoDivaniLettoIndexRouteImport } from './routes/milano/divani-letto/index'
 import { Route as MilanoLettiAScomparsaIndexRouteImport } from './routes/milano/letti-a-scomparsa/index'
+import { Route as ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRouteImport } from './routes/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,33 +30,56 @@ const MilanoLettiAScomparsaIndexRoute =
     path: '/milano/letti-a-scomparsa/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute =
+  ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRouteImport.update({
+    id: '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura',
+    path: '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura': typeof ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute
   '/milano/divani-letto/': typeof MilanoDivaniLettoIndexRoute
   '/milano/letti-a-scomparsa/': typeof MilanoLettiAScomparsaIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura': typeof ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute
   '/milano/divani-letto': typeof MilanoDivaniLettoIndexRoute
   '/milano/letti-a-scomparsa': typeof MilanoLettiAScomparsaIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura': typeof ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute
   '/milano/divani-letto/': typeof MilanoDivaniLettoIndexRoute
   '/milano/letti-a-scomparsa/': typeof MilanoLettiAScomparsaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/milano/divani-letto/' | '/milano/letti-a-scomparsa/'
+  fullPaths:
+    | '/'
+    | '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
+    | '/milano/divani-letto/'
+    | '/milano/letti-a-scomparsa/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/milano/divani-letto' | '/milano/letti-a-scomparsa'
-  id: '__root__' | '/' | '/milano/divani-letto/' | '/milano/letti-a-scomparsa/'
+  to:
+    | '/'
+    | '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
+    | '/milano/divani-letto'
+    | '/milano/letti-a-scomparsa'
+  id:
+    | '__root__'
+    | '/'
+    | '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
+    | '/milano/divani-letto/'
+    | '/milano/letti-a-scomparsa/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute: typeof ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute
   MilanoDivaniLettoIndexRoute: typeof MilanoDivaniLettoIndexRoute
   MilanoLettiAScomparsaIndexRoute: typeof MilanoLettiAScomparsaIndexRoute
 }
@@ -83,11 +107,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MilanoLettiAScomparsaIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura': {
+      id: '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
+      path: '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
+      fullPath: '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
+      preLoaderRoute: typeof ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute:
+    ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute,
   MilanoDivaniLettoIndexRoute: MilanoDivaniLettoIndexRoute,
   MilanoLettiAScomparsaIndexRoute: MilanoLettiAScomparsaIndexRoute,
 }
