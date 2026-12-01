@@ -176,9 +176,9 @@ export function CategoryHeader({ categoryLabel }: { categoryLabel: string }) {
         </div>
         <form
           onSubmit={submitSearch}
-          className="mt-3 grid h-12 grid-cols-[auto_minmax(0,1fr)_40px] items-center rounded-full border border-ink/25 bg-muted p-1 pl-4 shadow-sm focus-within:border-ink focus-within:bg-background"
+          className="mt-3 grid h-12 grid-cols-[auto_minmax(0,1fr)_44px] items-center rounded-full border-2 border-ink bg-muted p-1 pl-4 shadow-sm focus-within:bg-background"
         >
-          <Search className="h-4 w-4 text-ink/70" aria-hidden="true" />
+          <Search className="h-5 w-5 text-ink" aria-hidden="true" />
           <label htmlFor="category-mobile-search" className="sr-only">
             Cerca prodotti
           </label>
@@ -187,8 +187,8 @@ export function CategoryHeader({ categoryLabel }: { categoryLabel: string }) {
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Cerca prodotti e soluzioni…"
-            className="min-w-0 bg-transparent px-3 text-sm text-ink outline-none placeholder:text-muted-foreground"
+            placeholder="CERCA PRODOTTI"
+            className="min-w-0 bg-transparent px-3 text-[13px] font-medium uppercase tracking-[0.14em] text-ink outline-none placeholder:text-ink"
           />
           <button
             type="submit"
@@ -284,19 +284,19 @@ export function CategoryHeader({ categoryLabel }: { categoryLabel: string }) {
         </nav>
         <form
           onSubmit={submitSearch}
-          className="ml-auto flex h-10 w-full max-w-[240px] items-center rounded-full border border-border bg-background px-4 focus-within:border-ink"
+          className="ml-auto flex h-12 w-full max-w-[320px] items-center rounded-full border-2 border-ink bg-background px-4 focus-within:bg-warm-cream/40"
         >
-          <Search className="h-4 w-4 shrink-0 opacity-70" />
+          <Search className="h-5 w-5 shrink-0 text-ink" aria-hidden="true" />
           <label htmlFor="category-desktop-search" className="sr-only">
-            Cerca nel catalogo
+            Cerca prodotti
           </label>
           <input
             id="category-desktop-search"
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Cerca nel catalogo…"
-            className="w-full min-w-0 bg-transparent px-3 text-xs outline-none"
+            placeholder="CERCA PRODOTTI"
+            className="w-full min-w-0 bg-transparent px-3 text-[13px] font-medium uppercase tracking-[0.14em] text-ink outline-none placeholder:text-ink"
           />
         </form>
         <a
