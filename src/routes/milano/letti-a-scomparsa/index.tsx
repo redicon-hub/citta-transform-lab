@@ -185,7 +185,7 @@ function SectionHeading({
 function WallBedsPage() {
   return (
     <div className="bg-background pb-[calc(76px+env(safe-area-inset-bottom))] text-foreground md:pb-0">
-      <CategoryHeader categoryLabel="Letti a scomparsa" />
+      <CategoryHeader categoryLabel="Letti a scomparsa" onWallBedPage />
       <main className="pt-[133px] md:pt-[129px]">
         <WallBedHero />
         <DayUse />

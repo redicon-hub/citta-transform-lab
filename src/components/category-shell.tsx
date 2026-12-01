@@ -75,7 +75,22 @@ export function CategoryCta({
   );
 }
 
-export function CategoryHeader({ categoryLabel }: { categoryLabel: string }) {
+const WALL_BED_PATH = "/milano/letti-a-scomparsa/";
+
+type MobileMenuGroup = {
+  id: string;
+  title: string;
+  parent: [string, string] | null;
+  items: [string, string][];
+};
+
+export function CategoryHeader({
+  categoryLabel,
+  onWallBedPage = false,
+}: {
+  categoryLabel: string;
+  onWallBedPage?: boolean;
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [megaOpen, setMegaOpen] = useState(false);
@@ -107,6 +122,24 @@ export function CategoryHeader({ categoryLabel }: { categoryLabel: string }) {
     setMenuOpen(false);
     selectWallBedSubcategory(slug);
   };
+
+  // Off the category page the menu links to it; on the page the on-site catalog reacts in place.
+  const subHref = (slug: string) =>
+    onWallBedPage ? "#modelli" : `${WALL_BED_PATH}?sottocategoria=${slug}`;
+  const allBedsHref = onWallBedPage ? "#modelli" : WALL_BED_PATH;
+
+  const mobileGroups: MobileMenuGroup[] = [
+    {
+      id: "letti",
+      title: categoryLabel,
+      parent: ["Tutti i letti a scomparsa", allBedsHref],
+      items: wallBedSubcategories.map((sub) => [
+        sub.name.replace(/ integrato su misura a Milano$/, ""),
+        sub.slug,
+      ] as [string, string]),
+    },
+    ...megaMenuGroups.map((g) => ({ id: g.title, title: g.title, parent: null, items: g.items })),
+  ];
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background text-foreground">
@@ -233,8 +266,20 @@ export function CategoryHeader({ categoryLabel }: { categoryLabel: string }) {
               <div className="mx-auto grid max-w-[1600px] grid-cols-12 gap-10 px-12 py-10 normal-case tracking-normal">
                 <div className="col-span-5 border-r border-border pr-10">
                   <div className="flex items-baseline justify-between">
-                    <span className="text-eyebrow text-warm-clay">Letti a scomparsa</span>
-                    <a href="#modelli" onClick={() => setMegaOpen(false)} className="text-[10px] uppercase tracking-[0.16em] hover:text-warm-clay">
+                    <a
+                      href={WALL_BED_PATH}
+                      onClick={(e) => {
+                        setMegaOpen(false);
+                        if (onWallBedPage) {
+                          e.preventDefault();
+                          window.scrollTo({ top: 0, behavior: "smooth" });
+                        }
+                      }}
+                      className="text-eyebrow text-warm-clay hover:text-ink"
+                    >
+                      Letti a scomparsa
+                    </a>
+                    <a href={allBedsHref} onClick={() => setMegaOpen(false)} className="text-[10px] uppercase tracking-[0.16em] hover:text-warm-clay">
                       Tutti i modelli →
                     </a>
                   </div>
@@ -242,8 +287,12 @@ export function CategoryHeader({ categoryLabel }: { categoryLabel: string }) {
                     {wallBedSubcategories.map((sub) => (
                       <li key={sub.slug}>
                         <a
-                          href="#modelli"
+                          href={subHref(sub.slug)}
                           onClick={(e) => {
+                            if (!onWallBedPage) {
+                              setMegaOpen(false);
+                              return;
+                            }
                             e.preventDefault();
                             pickSub(sub.slug);
                           }}
@@ -317,10 +366,7 @@ export function CategoryHeader({ categoryLabel }: { categoryLabel: string }) {
         )}
       >
         <nav aria-label="Navigazione mobile" className="border-t border-border">
-          {[
-            { id: "letti", title: categoryLabel, items: wallBedSubcategories.map((sub) => [sub.name.replace(/ integrato su misura a Milano$/, ""), sub.slug] as [string, string]) },
-            ...megaMenuGroups.map((g) => ({ id: g.title, title: g.title, items: g.items })),
-          ].map((group) => {
+          {mobileGroups.map((group) => {
             const open = mobileGroup === group.id;
             return (
               <div key={group.id} className="border-b border-border">
@@ -335,12 +381,30 @@ export function CategoryHeader({ categoryLabel }: { categoryLabel: string }) {
                 </button>
                 {open && (
                   <ul className="grid gap-1 pb-5">
+                    {group.parent && (
+                      <li>
+                        <a
+                          href={group.parent[1]}
+                          onClick={(e) => {
+                            if (group.id === "letti" && onWallBedPage) {
+                              e.preventDefault();
+                              pickSub("tutti");
+                            }
+                            closeMenu();
+                          }}
+                          className="flex min-h-11 items-center justify-between text-[15px] font-medium text-ink hover:text-warm-clay"
+                        >
+                          {group.parent[0]}
+                          <ArrowRight className="h-3.5 w-3.5 text-warm-clay" />
+                        </a>
+                      </li>
+                    )}
                     {group.items.map(([label, target]) => (
                       <li key={target}>
                         <a
-                          href={group.id === "letti" ? "#modelli" : target}
+                          href={group.id === "letti" ? subHref(target) : target}
                           onClick={(e) => {
-                            if (group.id === "letti") {
+                            if (group.id === "letti" && onWallBedPage) {
                               e.preventDefault();
                               pickSub(target);
                             } else closeMenu();
