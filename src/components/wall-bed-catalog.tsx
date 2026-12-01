@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   SELECT_SUBCATEGORY_EVENT,
@@ -60,7 +60,11 @@ export function WallBedCatalog({
     return { selected: picked, tabs: [{ slug: ALL_SLUG, name: allName, count: all.length, products: all }, ...picked] };
   }, [subcategories, selection, additionalSelections, allName]);
   const [slug, setSlug] = useState(defaultSlug);
+  // `page` is the page the visitor jumped to; `loadedPages` is how many of them are on screen.
   const [page, setPage] = useState(1);
+  const [loadedPages, setLoadedPages] = useState(1);
+  const gridRef = useRef<HTMLUListElement>(null);
+  const pendingFocus = useRef<number | null>(null);
 
   useEffect(() => {
     const fromUrl = new URLSearchParams(window.location.search).get("sottocategoria");
@@ -70,6 +74,7 @@ export function WallBedCatalog({
       if (tabs.some((s) => s.slug === next)) {
         setSlug(next);
         setPage(1);
+        setLoadedPages(1);
       }
     };
     window.addEventListener(SELECT_SUBCATEGORY_EVENT, onSelect);
@@ -77,15 +82,43 @@ export function WallBedCatalog({
   }, [tabs]);
 
   const current = tabs.find((s) => s.slug === slug) ?? { slug: ALL_SLUG, name: allName, products: [] };
-  const pages = Math.max(1, Math.ceil(current.products.length / PER_PAGE));
+  const total = current.products.length;
+  const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+  const from = (page - 1) * PER_PAGE;
+  const to = Math.min(total, (page - 1 + loadedPages) * PER_PAGE);
   const visible = useMemo(
-    () => current.products.slice((page - 1) * PER_PAGE, page * PER_PAGE),
-    [current, page],
+    () => current.products.slice(from, to),
+    [current, from, to],
   );
+  const remaining = Math.max(0, total - to);
+
+  useEffect(() => {
+    const index = pendingFocus.current;
+    if (index === null) return;
+    pendingFocus.current = null;
+    const card = gridRef.current?.children[index] as HTMLElement | undefined;
+    if (!card) return;
+    window.scrollTo({
+      top: card.getBoundingClientRect().top + window.scrollY - 110,
+      behavior: "smooth",
+    });
+  }, [visible]);
 
   const goTo = (next: number) => {
     setPage(next);
+    setLoadedPages(1);
     document.getElementById("modelli")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const loadMore = () => {
+    pendingFocus.current = visible.length;
+    setLoadedPages((n) => n + 1);
+  };
+
+  const selectTab = (next: string) => {
+    setSlug(next);
+    setPage(1);
+    setLoadedPages(1);
   };
 
   return (
@@ -115,10 +148,7 @@ export function WallBedCatalog({
               type="button"
               role="tab"
               aria-selected={s.slug === slug}
-              onClick={() => {
-                setSlug(s.slug);
-                setPage(1);
-              }}
+              onClick={() => selectTab(s.slug)}
               className={cn(
                 "shrink-0 rounded-full border px-5 py-3 text-sm font-medium uppercase tracking-[0.06em] transition-colors",
                 s.slug === slug
@@ -136,7 +166,7 @@ export function WallBedCatalog({
 
         <div className="mt-8 flex items-baseline justify-between gap-4 border-b border-border pb-4 text-xs text-muted-foreground">
           <span>
-            <strong className="font-medium text-ink">{current.name}</strong> · {current.products.length} modelli
+            <strong className="font-medium text-ink">{current.name}</strong> · {total} modelli
             {pages > 1 && ` · pagina ${page} di ${pages}`}
           </span>
           {current.slug !== ALL_SLUG && !additionalSelections.some((s) => s.slug === current.slug) && <a href={categoryUrl(current.slug)} className="shrink-0 underline underline-offset-4 hover:text-ink">
@@ -144,7 +174,7 @@ export function WallBedCatalog({
           </a>}
         </div>
 
-        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
+        <ul ref={gridRef} className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
           {visible.map((p) => (
             <li key={p.url} className="min-w-0">
               <a href={p.url} className="group block">
@@ -186,44 +216,101 @@ export function WallBedCatalog({
         </ul>
 
         {pages > 1 && (
-          <nav aria-label="Pagine del catalogo" className="mt-12 flex items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={() => goTo(page - 1)}
-              disabled={page === 1}
-              aria-label="Pagina precedente"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-border disabled:opacity-30"
-            >
-              <ArrowLeft className="h-4 w-4" />
-            </button>
-            {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+          <div className="mt-12 flex flex-col items-center gap-5">
+            <p aria-live="polite" className="text-xs text-muted-foreground">
+              Modelli mostrati: <strong className="font-medium text-ink">{visible.length}</strong> di {total}
+            </p>
+
+            {remaining > 0 ? (
               <button
-                key={n}
                 type="button"
-                onClick={() => goTo(n)}
-                aria-current={n === page ? "page" : undefined}
-                className={cn(
-                  "h-11 w-11 rounded-full text-sm",
-                  n === page ? "bg-ink text-warm-cream" : "border border-border hover:border-ink",
-                )}
+                onClick={loadMore}
+                className="inline-flex w-full max-w-md items-center justify-center gap-3 rounded-full bg-ink px-8 py-4 text-sm font-medium uppercase tracking-[0.08em] text-warm-cream transition-colors hover:bg-warm-clay"
               >
-                {n}
+                <Plus className="h-5 w-5" />
+                {remaining > PER_PAGE
+                  ? `Carica altri ${PER_PAGE} modelli`
+                  : `Carica gli ultimi ${remaining} modelli`}
               </button>
-            ))}
-            <button
-              type="button"
-              onClick={() => goTo(page + 1)}
-              disabled={page === pages}
-              aria-label="Pagina successiva"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-border disabled:opacity-30"
-            >
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </nav>
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                Hai visto tutti i {total} modelli.
+                <a href="#progetto" className="ml-2 font-medium text-ink underline underline-offset-4 hover:text-warm-clay">
+                  Richiedi il progetto
+                </a>
+              </p>
+            )}
+
+            <nav aria-label="Pagine del catalogo" className="w-full">
+              <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 rounded-2xl border border-border bg-secondary/40 px-4 py-4 md:flex-row md:justify-between md:px-6">
+                <span className="text-xs text-muted-foreground">
+                  Pagina <strong className="font-medium text-ink">{page}</strong> di {pages}
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => goTo(page - 1)}
+                    disabled={page === 1}
+                    aria-label="Pagina precedente"
+                    className="flex h-11 items-center gap-2 rounded-full border border-border px-4 text-xs font-medium uppercase tracking-[0.06em] transition-colors hover:border-ink disabled:opacity-30 disabled:hover:border-border"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                    <span className="hidden sm:inline">Precedente</span>
+                  </button>
+                  {pageList(page, pages).map((n, i) =>
+                    n === "gap" ? (
+                      <span key={`gap-${i}`} aria-hidden className="px-1 text-sm text-muted-foreground">
+                        …
+                      </span>
+                    ) : (
+                      <button
+                        key={n}
+                        type="button"
+                        onClick={() => goTo(n)}
+                        aria-current={n === page ? "page" : undefined}
+                        aria-label={`Pagina ${n}`}
+                        className={cn(
+                          "h-11 w-11 rounded-full text-sm transition-colors",
+                          n === page
+                            ? "bg-ink font-medium text-warm-cream"
+                            : "border border-border hover:border-ink",
+                        )}
+                      >
+                        {n}
+                      </button>
+                    ),
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => goTo(page + 1)}
+                    disabled={page === pages}
+                    aria-label="Pagina successiva"
+                    className="flex h-11 items-center gap-2 rounded-full border border-border px-4 text-xs font-medium uppercase tracking-[0.06em] transition-colors hover:border-ink disabled:opacity-30 disabled:hover:border-border"
+                  >
+                    <span className="hidden sm:inline">Successiva</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            </nav>
+          </div>
         )}
       </div>
     </section>
   );
+}
+
+// Compact page list: always the first and the last, plus the neighbours of the current page.
+export function pageList(page: number, pages: number): (number | "gap")[] {
+  if (pages <= 7) return Array.from({ length: pages }, (_, i) => i + 1);
+  const out: (number | "gap")[] = [1];
+  const from = Math.max(2, page - 1);
+  const to = Math.min(pages - 1, page + 1);
+  if (from > 2) out.push("gap");
+  for (let n = from; n <= to; n++) out.push(n);
+  if (to < pages - 1) out.push("gap");
+  out.push(pages);
+  return out;
 }
 
 function shortName(name: string) {
