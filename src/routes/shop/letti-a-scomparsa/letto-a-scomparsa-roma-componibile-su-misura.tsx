@@ -17,6 +17,7 @@ import {
   ProductReviewsStrip,
 } from "@/components/product-support";
 import { cn } from "@/lib/utils";
+import { ProductStickyContacts } from "@/components/product-sticky-contacts";
 import {
   ROMA_BASE_PRICE,
   ROMA_REGULAR_PRICE,
@@ -70,7 +71,7 @@ function ProductPage() {
   const configuration = `${sizes.find((s) => s.id === c.size)?.label ?? "Letto Roma"} · Finitura ${c.finish} · Totale ${euro.format(total)}`;
 
   return (
-    <div className="bg-background pb-[calc(76px+env(safe-area-inset-bottom))] text-foreground md:pb-0">
+    <div className="bg-background pb-[calc(200px+env(safe-area-inset-bottom))] text-foreground md:pb-0">
       <CategoryHeader categoryLabel="Letti a scomparsa" />
       <main className="pt-[133px] md:pt-[129px]">
         <Intro total={total} />
@@ -91,12 +92,15 @@ function ProductPage() {
         <Details />
         <ProductInquirySection productName="il letto a scomparsa Roma" configuration={configuration} />
       </main>
-      <div className="fixed inset-x-0 bottom-[calc(76px+env(safe-area-inset-bottom))] z-30 flex items-center justify-between border-t border-border bg-background/95 px-5 py-3 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(76px+env(safe-area-inset-bottom))] z-30 space-y-2 border-t border-border bg-background/95 px-5 py-3 backdrop-blur md:hidden">
+        <div className="flex items-center justify-between gap-3">
         <div>
           <div className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Totale configurazione</div>
           <div className="text-lg font-medium">{euro.format(total)}</div>
         </div>
         <a href="#riepilogo" className="rounded-full bg-ink px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.1em] text-warm-cream">Riepilogo</a>
+        </div>
+        <ProductStickyContacts message={`Ciao, ho un dubbio sul letto Roma. ${configuration}`} />
       </div>
       <CategoryFooter />
       <CategoryMobileBar />
@@ -293,9 +297,9 @@ function Summary({ c, total }: { c: RomaConfig; total: number }) {
   const text = `Ciao, vorrei informazioni sul letto a scomparsa Roma: ${sizes.find((s) => s.id === c.size)?.label}, finitura ${c.finish}${lines.map((l) => `, ${l.label}`).join("")}. Totale ${euro.format(total)}.`;
   return (
     <aside id="riepilogo" className="scroll-mt-40 lg:sticky lg:top-40 lg:self-start">
-      <div className="border border-border bg-background p-6">
+      <div className="border border-border bg-background p-6 lg:flex lg:max-h-[calc(100dvh-176px)] lg:flex-col">
         <div className="text-eyebrow text-muted-foreground">Il tuo Roma</div>
-        <dl className="mt-4 space-y-2 text-sm">
+        <dl className="mt-4 space-y-2 text-sm lg:min-h-0 lg:overflow-y-auto">
           <div className="flex justify-between gap-4"><dt>Mobile letto Roma</dt><dd>{euro.format(ROMA_BASE_PRICE)}</dd></div>
           <div className="flex justify-between gap-4 text-muted-foreground"><dt>Finitura {c.finish}</dt><dd>Inclusa</dd></div>
           {lines.map((l) => (
@@ -307,9 +311,10 @@ function Summary({ c, total }: { c: RomaConfig; total: number }) {
           <span className="text-3xl font-light">{euro.format(total)}</span>
         </div>
         <p className="mt-1 text-right text-[11px] text-muted-foreground">IVA inclusa</p>
-        <div className="mt-6 flex flex-col gap-2">
+        <div className="mt-6 flex shrink-0 flex-col gap-2">
           <CategoryCta href={`${LIVE_URL}#configuratore`} tone="dark" track="product_add_to_cart">Aggiungi al carrello</CategoryCta>
           <CategoryCta href={`${WHATSAPP_HREF}?text=${encodeURIComponent(text)}`} tone="outline">Invia questa configurazione</CategoryCta>
+          <ProductStickyContacts message={text} />
         </div>
         <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
           Hai dubbi sulle misure? Chiama il <a href={PHONE_HREF} className="underline underline-offset-2">{PHONE_DISPLAY}</a>: un artigiano verifica la parete con te.

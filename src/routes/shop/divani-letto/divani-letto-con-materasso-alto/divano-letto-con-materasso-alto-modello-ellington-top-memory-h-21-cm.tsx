@@ -17,6 +17,7 @@ import {
   ProductReviewsStrip,
 } from "@/components/product-support";
 import { cn } from "@/lib/utils";
+import { ProductStickyContacts } from "@/components/product-sticky-contacts";
 import {
   ELLINGTON_FROM,
   ELLINGTON_REGULAR_FROM,
@@ -84,7 +85,7 @@ function ProductPage() {
   const configuration = `${ellSizes.find((s) => s.id === c.size)?.label ?? "Ellington"}${ellingtonLines(c).map((line) => ` · ${line.label}`).join("")} · Totale ${euro.format(total)}`;
 
   return (
-    <div className="bg-background pb-[calc(76px+env(safe-area-inset-bottom))] text-foreground md:pb-0">
+    <div className="bg-background pb-[calc(200px+env(safe-area-inset-bottom))] text-foreground md:pb-0">
       <CategoryHeader categoryLabel="Divani letto" />
       <main className="pt-[133px] md:pt-[129px]">
         <Intro total={total} />
@@ -105,12 +106,15 @@ function ProductPage() {
         <Details />
         <ProductInquirySection productName="il divano letto Ellington" configuration={configuration} />
       </main>
-      <div className="fixed inset-x-0 bottom-[calc(76px+env(safe-area-inset-bottom))] z-30 flex items-center justify-between border-t border-border bg-background/95 px-5 py-3 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(76px+env(safe-area-inset-bottom))] z-30 space-y-2 border-t border-border bg-background/95 px-5 py-3 backdrop-blur md:hidden">
+        <div className="flex items-center justify-between gap-3">
         <div>
           <div className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Totale configurazione</div>
           <div className="text-lg font-medium">{euro.format(total)}</div>
         </div>
         <a href="#riepilogo" className="rounded-full bg-ink px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.1em] text-warm-cream">Riepilogo</a>
+        </div>
+        <ProductStickyContacts message={`Ciao, ho un dubbio sul divano Ellington. ${configuration}`} />
       </div>
       <CategoryFooter />
       <CategoryMobileBar />
@@ -285,9 +289,9 @@ function Summary({ c, total }: { c: EllingtonConfig; total: number }) {
   const text = `Ciao, vorrei informazioni sul divano letto Ellington: ${size?.label ?? ""}${lines.map((l) => `, ${l.label}`).join("")}. Totale ${euro.format(total)}.`;
   return (
     <aside id="riepilogo" className="scroll-mt-40 lg:sticky lg:top-40 lg:self-start">
-      <div className="border border-border bg-background p-6">
+      <div className="border border-border bg-background p-6 lg:flex lg:max-h-[calc(100dvh-176px)] lg:flex-col">
         <div className="text-eyebrow text-muted-foreground">Il tuo Ellington</div>
-        <dl className="mt-4 space-y-2 text-sm">
+        <dl className="mt-4 space-y-2 text-sm lg:min-h-0 lg:overflow-y-auto">
           <div className="flex justify-between gap-4"><dt>{size?.label ?? "Ellington"}</dt><dd>{euro.format(ellingtonBase(c))}</dd></div>
           {lines.map((l) => (
             <div key={l.label} className="flex justify-between gap-4"><dt className="min-w-0">{l.label}</dt><dd className="shrink-0">+ {euro.format(l.price)}</dd></div>
@@ -298,9 +302,10 @@ function Summary({ c, total }: { c: EllingtonConfig; total: number }) {
           <span data-testid="ellington-total" className="text-3xl font-light">{euro.format(total)}</span>
         </div>
         <p className="mt-1 text-right text-[11px] text-muted-foreground">IVA inclusa</p>
-        <div className="mt-6 flex flex-col gap-2">
+        <div className="mt-6 flex shrink-0 flex-col gap-2">
           <CategoryCta href={`${LIVE_URL}#configuratore`} tone="dark" track="product_add_to_cart">Aggiungi al carrello</CategoryCta>
           <CategoryCta href={`${WHATSAPP_HREF}?text=${encodeURIComponent(text)}`} tone="outline">Invia questa configurazione</CategoryCta>
+          <ProductStickyContacts message={text} />
         </div>
         <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
           Vuoi provarlo prima? Chiama il <a href={PHONE_HREF} className="underline underline-offset-2">{PHONE_DISPLAY}</a> e fissa una visita in showroom.
