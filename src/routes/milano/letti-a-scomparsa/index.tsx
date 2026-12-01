@@ -23,6 +23,7 @@ import { WallBedHero } from "@/components/wall-bed-hero";
 import { WallBedCatalog } from "@/components/wall-bed-catalog";
 import { Button } from "@/components/ui/button";
 import { selectWallBedSubcategory } from "@/data/site-categories";
+import { librarySelection, librarySelections } from "@/data/wall-bed-library";
 import showroomImage from "@/assets/showroom-arredo-salvaspazio-600mq-corsico-milano.webp.asset.json";
 import daySofa from "@/assets/letto_a_scomparsa_con_divano.jpeg.asset.json";
 import dayDesk from "@/assets/letto_a_scomparsa_con_scrivania.jpeg.asset.json";
@@ -189,7 +190,7 @@ function WallBedsPage() {
         <WallBedHero />
         <DayUse />
         <ProjectForm />
-        <WallBedCatalog />
+        <WallBedCatalog additionalSelections={librarySelections} />
         <Measurements />
         <Showroom />
         <Faq />
@@ -223,7 +224,7 @@ function DayUse() {
     {
       label: "Libreria e armadio",
       text: "Contenimento e libri attorno al letto, centro stanza libero.",
-      slug: "armadio-con-letto-a-scomparsa",
+      slug: librarySelection.slug,
       image: dayLibrary.url,
     },
     {

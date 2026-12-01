@@ -2,3 +2,4 @@
 - Scope mobile-only presentation overrides to the homepage and below the existing medium breakpoint; preserve desktop layout and section order.
 - Keep the homepage sections in one DOM tree and reorder them with responsive CSS so anchor destinations remain unique.
 - Reference uploaded category photography through CDN asset pointers to keep binary media out of the repository.
+- Keep visually curated catalog selections as explicit product URL lists, separate from store categories, so photo-based choices do not depend on category membership or name matching.

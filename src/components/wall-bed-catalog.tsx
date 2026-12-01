@@ -10,6 +10,7 @@ import {
 
 const PER_PAGE = 20;
 const ALL_SLUG = "tutti";
+const NO_ADDITIONAL_SELECTIONS: WallBedSubcategory[] = [];
 // Selection shown in the catalog, in the order of the live site's "Letti a scomparsa" menu.
 const BED_SELECTION: [string, string][] = [
   ["letto-a-scomparsa-verticale", "Letto a scomparsa verticale"],
@@ -27,6 +28,7 @@ const BED_SELECTION: [string, string][] = [
 
 type CatalogProps = {
   subcategories?: WallBedSubcategory[];
+  additionalSelections?: WallBedSubcategory[];
   selection?: [string, string][];
   defaultSlug?: string;
   categoryUrl?: (slug: string) => string;
@@ -39,6 +41,7 @@ const euro = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR"
 
 export function WallBedCatalog({
   subcategories = wallBedSubcategories,
+  additionalSelections = NO_ADDITIONAL_SELECTIONS,
   selection = BED_SELECTION,
   defaultSlug = "letti-a-scomparsa-con-divano",
   categoryUrl = wallBedCategoryUrl,
@@ -50,12 +53,12 @@ export function WallBedCatalog({
     const all = Array.from(
       new Map(subcategories.flatMap((s) => s.products).map((p) => [p.url, p])).values(),
     );
-    const picked = selection.flatMap(([slug, name]) => {
+    const picked = [...selection.flatMap(([slug, name]) => {
       const sub = subcategories.find((s) => s.slug === slug);
       return sub ? [{ ...sub, name }] : [];
-    });
+    }), ...additionalSelections];
     return { selected: picked, tabs: [{ slug: ALL_SLUG, name: allName, count: all.length, products: all }, ...picked] };
-  }, [subcategories, selection, allName]);
+  }, [subcategories, selection, additionalSelections, allName]);
   const [slug, setSlug] = useState(defaultSlug);
   const [page, setPage] = useState(1);
 
@@ -73,7 +76,7 @@ export function WallBedCatalog({
     return () => window.removeEventListener(SELECT_SUBCATEGORY_EVENT, onSelect);
   }, [tabs]);
 
-  const current = tabs.find((s) => s.slug === slug) ?? tabs[0]!;
+  const current = tabs.find((s) => s.slug === slug) ?? { slug: ALL_SLUG, name: allName, products: [] };
   const pages = Math.max(1, Math.ceil(current.products.length / PER_PAGE));
   const visible = useMemo(
     () => current.products.slice((page - 1) * PER_PAGE, page * PER_PAGE),
@@ -136,7 +139,7 @@ export function WallBedCatalog({
             <strong className="font-medium text-ink">{current.name}</strong> · {current.products.length} modelli
             {pages > 1 && ` · pagina ${page} di ${pages}`}
           </span>
-          {current.slug !== ALL_SLUG && <a href={categoryUrl(current.slug)} className="shrink-0 underline underline-offset-4 hover:text-ink">
+          {current.slug !== ALL_SLUG && !additionalSelections.some((s) => s.slug === current.slug) && <a href={categoryUrl(current.slug)} className="shrink-0 underline underline-offset-4 hover:text-ink">
             Pagina della categoria
           </a>}
         </div>
