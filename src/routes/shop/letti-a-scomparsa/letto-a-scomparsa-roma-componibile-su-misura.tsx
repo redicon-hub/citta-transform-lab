@@ -37,7 +37,7 @@ const gallery = [
 ].map(([file, alt]) => ({ src: `${UP}${file}`, alt: alt ?? "" }));
 const HERO = gallery[0]?.src ?? "";
 
-const euro = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", minimumFractionDigits: 2, useGrouping: "always" } as Intl.NumberFormatOptions);
+const euro = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", minimumFractionDigits: 2, useGrouping: "always" } as unknown as Intl.NumberFormatOptions);
 
 export const Route = createFileRoute("/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura")({
   head: () => ({
