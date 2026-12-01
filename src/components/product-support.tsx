@@ -55,9 +55,9 @@ export function ProductPurchaseActions({
           target="_blank"
           rel="noreferrer"
           data-track-event="product_whatsapp_click"
-          className="flex min-h-12 items-center justify-center gap-2 border border-ink/30 px-3 text-[11px] font-medium uppercase tracking-[0.1em] transition-colors hover:border-ink hover:bg-ink hover:text-warm-cream"
+          className="flex min-h-12 items-center justify-center gap-2 border border-whatsapp/50 px-3 text-[11px] font-medium uppercase tracking-[0.1em] transition-colors hover:border-whatsapp hover:bg-whatsapp/10"
         >
-          <WhatsAppMark size={17} className="shrink-0" />
+          <WhatsAppMark size={17} className="shrink-0 text-whatsapp" />
           <span>Hai dubbi? Scrivici</span>
         </a>
       </div>
@@ -241,9 +241,9 @@ export function ProductInquirySection({
               href={`${WHATSAPP_HREF}?text=${encodeURIComponent(whatsappText)}`}
               target="_blank"
               rel="noreferrer"
-              className="flex min-h-12 items-center justify-center gap-3 border border-warm-cream/25 px-4 text-sm hover:border-warm-clay hover:text-warm-clay"
+              className="flex min-h-12 items-center justify-center gap-3 border border-whatsapp/50 px-4 text-sm transition-colors hover:border-whatsapp hover:bg-whatsapp/10"
             >
-              <WhatsAppMark size={20} />
+              <WhatsAppMark size={20} className="text-whatsapp" />
               Scrivici su WhatsApp
             </a>
           </div>
