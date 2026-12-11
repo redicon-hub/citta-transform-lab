@@ -41,3 +41,8 @@
 - [x] Use the client's nine categories, grouped subcategories and labels.
 - [x] Remove arrows and featured priorities; match the prototype's sizes.
 - [x] Verify desktop and mobile navigation.
+
+# Atelier menu, identical to the client's prototype
+- [x] Rebuild the desktop panel: tabs, in-menu search, numbered collections, counts, photo box, closing strip.
+- [x] Rebuild the mobile menu full screen: icons, category → group → entries, search, fixed project button.
+- [x] Add the "Per esigenza" paths and verify desktop and mobile navigation.

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
   CalendarDays,
@@ -13,14 +13,7 @@ import {
 } from "lucide-react";
 import logo from "@/assets/logo-artigiani.svg";
 import { cn } from "@/lib/utils";
-import {
-  megaMenuGroups,
-  megaMenuVisuals,
-  selectWallBedSubcategory,
-  WALL_BED_PATH,
-  type MegaMenuGroup,
-  type MegaMenuItem,
-} from "@/data/site-categories";
+import { AtelierDesktopPanel, AtelierMobileMenu } from "@/components/atelier-menu";
 
 export const PHONE_DISPLAY = "02 3993 0866";
 export const PHONE_HREF = "tel:+390239930866";
@@ -89,13 +82,10 @@ export function CategoryHeader({
   const [menuOpen, setMenuOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [megaOpen, setMegaOpen] = useState(false);
-  const [activeMegaGroup, setActiveMegaGroup] = useState(initialGroup);
-  const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const megaRootRef = useRef<HTMLDivElement>(null);
   const megaTriggerRef = useRef<HTMLButtonElement>(null);
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
-  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const groupTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const megaSearchRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -105,17 +95,12 @@ export function CategoryHeader({
   }, [menuOpen]);
 
   useEffect(() => {
-    if (!megaOpen && !menuOpen) return;
+    if (!megaOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       if (megaOpen) {
         setMegaOpen(false);
         megaTriggerRef.current?.focus();
-      }
-      if (menuOpen) {
-        setMenuOpen(false);
-        setMobileGroup(null);
-        mobileTriggerRef.current?.focus();
       }
     };
     const onPointerDown = (event: PointerEvent) => {
@@ -127,15 +112,7 @@ export function CategoryHeader({
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("pointerdown", onPointerDown);
     };
-  }, [megaOpen, menuOpen]);
-
-  useEffect(
-    () => () => {
-      if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
-      if (groupTimerRef.current) clearTimeout(groupTimerRef.current);
-    },
-    [],
-  );
+  }, [megaOpen]);
 
   const submitSearch = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -144,95 +121,19 @@ export function CategoryHeader({
       window.location.href = `https://artigianiincitta.it/?s=${encodeURIComponent(query)}&post_type=product`;
   };
 
-  const closeMenu = () => {
-    setMenuOpen(false);
-    setMobileGroup(null);
-  };
-  const clearHoverTimer = () => {
-    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
-  };
-  const scheduleMegaOpen = () => {
-    clearHoverTimer();
-    hoverTimerRef.current = setTimeout(() => setMegaOpen(true), 180);
-  };
-  const scheduleMegaClose = () => {
-    clearHoverTimer();
-    hoverTimerRef.current = setTimeout(() => setMegaOpen(false), 220);
-  };
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
   const links = [
     ["Progetti", "/#progetti"],
     ["Contatti", "/#contatti"],
     ["Catalogo", "/#catalogo"],
     ["Consulenza", "#progetto"],
   ];
-  const pickSub = (slug: string) => {
-    setMegaOpen(false);
-    closeMenu();
-    selectWallBedSubcategory(slug);
-  };
-
-  // Off the category page the menu links to it; on the page the on-site catalog reacts in place.
-  const subHref = (slug: string) =>
-    onWallBedPage ? "#modelli" : `${WALL_BED_PATH}?sottocategoria=${slug}`;
-  const allBedsHref = onWallBedPage ? "#modelli" : WALL_BED_PATH;
-
-  const activeGroup = megaMenuGroups.find((group) => group.id === activeMegaGroup) ?? megaMenuGroups[0]!;
-  const activeVisual = megaMenuVisuals[activeGroup.id]!;
-  const activeMobileGroup = megaMenuGroups.find((group) => group.id === mobileGroup);
-
-  const itemHref = (item: MegaMenuItem) => (item.wallBedSlug ? subHref(item.wallBedSlug) : item.href);
-  const onItemClick = (event: React.MouseEvent, item: MegaMenuItem) => {
-    if (item.wallBedSlug && onWallBedPage) {
-      event.preventDefault();
-      pickSub(item.wallBedSlug);
-    } else {
-      setMegaOpen(false);
-      closeMenu();
-    }
-  };
-  const groupHref = (group: MegaMenuGroup) => (group.id === "letti" ? allBedsHref : group.href);
-  const onGroupClick = (event: React.MouseEvent, group: MegaMenuGroup) => {
-    if (group.id === "letti" && onWallBedPage) {
-      event.preventDefault();
-      pickSub("tutti");
-    } else {
-      setMegaOpen(false);
-      closeMenu();
-    }
-  };
-  // Hovering a category switches it after a short pause, so crossing the list does not flicker.
-  const scheduleGroup = (id: string) => {
-    if (groupTimerRef.current) clearTimeout(groupTimerRef.current);
-    groupTimerRef.current = setTimeout(() => setActiveMegaGroup(id), 220);
-  };
-  const cancelGroup = () => {
-    if (groupTimerRef.current) clearTimeout(groupTimerRef.current);
-  };
-
-  const megaGroupButton = (group: MegaMenuGroup) => (
-    <button
-      key={group.id}
-      type="button"
-      aria-pressed={activeGroup.id === group.id}
-      aria-controls="category-mega-group-panel"
-      onMouseEnter={() => scheduleGroup(group.id)}
-      onMouseLeave={cancelGroup}
-      onFocus={() => setActiveMegaGroup(group.id)}
-      onClick={() => {
-        cancelGroup();
-        setActiveMegaGroup(group.id);
-      }}
-      className={cn(
-        "flex min-h-11 w-full items-center rounded-[2px] px-2.5 py-3 text-left text-[15px] transition-colors",
-        activeGroup.id === group.id ? "bg-secondary font-bold" : "hover:bg-secondary/60",
-        group.id === "offerte" ? "text-[#a03930]" : activeGroup.id === group.id ? "text-warm-clay" : "text-ink",
-      )}
-    >
-      {group.title}
-    </button>
-  );
 
   return (
+    <>
+      {megaOpen && (
+        <div aria-hidden="true" className="fixed inset-0 z-40 hidden bg-[#211b16a3] backdrop-blur-[3px] md:block" />
+      )}
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background text-foreground">
       <div className="hidden border-b border-border/50 bg-warm-cream/60 md:block">
         <div className="mx-auto flex h-9 max-w-[1600px] items-center justify-between px-12 text-[11px] uppercase tracking-[0.12em]">
@@ -335,8 +236,6 @@ export function CategoryHeader({
         >
           <div
             ref={megaRootRef}
-            onMouseEnter={scheduleMegaOpen}
-            onMouseLeave={scheduleMegaClose}
             className="flex h-[92px] items-center"
           >
             <button
@@ -344,108 +243,25 @@ export function CategoryHeader({
               type="button"
               aria-expanded={megaOpen}
               aria-controls="category-mega-menu"
-              onClick={() => {
-                clearHoverTimer();
-                setMegaOpen((open) => !open);
-              }}
-              className="flex min-h-11 items-center gap-1.5 border-b-2 border-warm-clay font-bold uppercase tracking-[0.16em] hover:text-warm-clay"
+              onClick={() => setMegaOpen((open) => !open)}
+              className={cn(
+                "flex min-h-11 items-center gap-1.5 border-b-2 font-bold uppercase tracking-[0.16em] hover:text-warm-clay",
+                megaOpen ? "border-warm-clay text-warm-clay" : "border-transparent",
+              )}
             >
               Prodotti
               <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", megaOpen && "rotate-180")} />
             </button>
-            <div
-              id="category-mega-menu"
-              className={cn(
-                "absolute inset-x-0 top-full border-y border-border bg-background shadow-xl transition-all duration-200",
-                megaOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0",
-              )}
-            >
-              <div className="relative max-h-[calc(100dvh-132px)] overflow-y-auto">
-                <button
-                  type="button"
-                  aria-label="Chiudi il megamenu"
-                  onClick={() => {
-                    setMegaOpen(false);
-                    megaTriggerRef.current?.focus();
-                  }}
-                  className="absolute right-4 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background text-ink transition-colors hover:bg-secondary"
-                >
-                  <X className="h-5 w-5" aria-hidden="true" />
-                </button>
-                <div className="mx-auto grid max-w-[1600px] grid-cols-[210px_minmax(0,1fr)] items-start gap-6 px-12 pb-[30px] pt-[27px] normal-case tracking-normal min-[1101px]:grid-cols-[255px_minmax(0,1fr)_230px] min-[1101px]:gap-[34px]">
-                  <div className="self-stretch border-r border-border pr-[19px]">
-                    <p className="mb-[15px] text-[10px] font-bold uppercase tracking-[2px] text-warm-clay">Esplora le collezioni</p>
-                    <div>{megaMenuGroups.map(megaGroupButton)}</div>
-                  </div>
-
-                  <section
-                    id="category-mega-group-panel"
-                    aria-label={`Sottocategorie: ${activeGroup.title}`}
-                    className="min-w-0"
-                  >
-                    <p className="mb-[15px] text-[10px] font-bold uppercase tracking-[2px] text-warm-clay">Le nostre soluzioni</p>
-                    <h2 className="mb-[18px] font-display text-[37px] font-normal leading-tight text-ink">
-                      {activeGroup.title}
-                    </h2>
-                    <div
-                      className={cn(
-                        "grid grid-cols-2 items-start gap-5",
-                        activeGroup.sections.length < 4 && "min-[1350px]:grid-cols-3",
-                      )}
-                    >
-                      {activeGroup.sections.map((section) => (
-                        <div key={section.title} className="min-w-0">
-                          <h3 className="mb-2.5 border-b border-border pb-[7px] font-sans text-[11px] font-bold uppercase leading-[1.4] tracking-[1px] text-warm-clay">
-                            {section.title}
-                          </h3>
-                          {section.items.map((item) => (
-                            <a
-                              key={item.href}
-                              href={itemHref(item)}
-                              onClick={(event) => onItemClick(event, item)}
-                              className="block py-[7px] text-sm leading-[1.4] text-ink hover:text-warm-clay hover:underline"
-                            >
-                              {item.label}
-                            </a>
-                          ))}
-                        </div>
-                      ))}
-                    </div>
-                    <a
-                      href={groupHref(activeGroup)}
-                      onClick={(event) => onGroupClick(event, activeGroup)}
-                      className="mt-6 inline-block border-b border-warm-clay py-3 text-[13px] font-bold text-ink hover:text-warm-clay hover:underline"
-                    >
-                      Esplora tutta la collezione
-                    </a>
-                  </section>
-
-                  <aside className="hidden min-h-[300px] min-w-0 flex-col justify-center gap-3.5 self-stretch bg-warm-cream p-6 min-[1101px]:flex">
-                    <img
-                      src={activeVisual.image}
-                      alt={`${activeGroup.title} — Artigiani in Città`}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-[130px] w-full object-cover"
-                    />
-                    <p className="text-[10px] font-bold uppercase tracking-[2px] text-warm-clay">Artigiani in Città</p>
-                    <h3 className="font-display text-[29px] font-normal leading-[1.05] text-ink">
-                      {activeVisual.tagline}
-                    </h3>
-                    <p className="text-[13px] leading-normal text-ink/75">
-                      Progettiamo soluzioni salvaspazio per le esigenze della tua casa.
-                    </p>
-                    <a
-                      href="#progetto"
-                      onClick={() => setMegaOpen(false)}
-                      className="border-b border-warm-clay py-2 text-xs font-bold text-ink hover:text-warm-clay"
-                    >
-                      Richiedi una consulenza
-                    </a>
-                  </aside>
-                </div>
-              </div>
-            </div>
+            <AtelierDesktopPanel
+              open={megaOpen}
+              onClose={() => {
+                setMegaOpen(false);
+                megaTriggerRef.current?.focus();
+              }}
+              onWallBedPage={onWallBedPage}
+              initialGroup={initialGroup}
+              searchRef={megaSearchRef}
+            />
           </div>
           {links.map(([label, href]) => (
             <a key={href} href={href} className="hover:text-warm-clay">
@@ -478,133 +294,14 @@ export function CategoryHeader({
         </a>
       </div>
 
-      <div
-        id="category-mobile-menu"
-        className={cn(
-          "absolute inset-x-0 top-full h-[calc(100dvh-133px)] overflow-y-auto border-t border-border bg-background px-6 py-6 transition-all duration-300 md:hidden",
-          menuOpen
-            ? "visible translate-y-0 opacity-100"
-            : "invisible -translate-y-3 opacity-0 pointer-events-none",
-        )}
-      >
-        <nav aria-label="Navigazione mobile">
-          {activeMobileGroup ? (
-            <div>
-              <button
-                type="button"
-                onClick={() => setMobileGroup(null)}
-                className="mb-5 inline-flex min-h-11 items-center text-[15px] text-warm-clay underline underline-offset-4"
-              >
-                Tutti i prodotti
-              </button>
-              <p className="mb-[15px] text-[10px] font-bold uppercase tracking-[2px] text-warm-clay">Le nostre soluzioni</p>
-              <h2 className="mb-[18px] font-display text-[37px] font-normal leading-tight text-ink">
-                {activeMobileGroup.title}
-              </h2>
-              <div className="grid gap-[25px]">
-                {activeMobileGroup.sections.map((section) => (
-                  <div key={section.title}>
-                    <h3 className="mb-2.5 border-b border-border pb-[7px] font-sans text-[11px] font-bold uppercase leading-[1.4] tracking-[1px] text-warm-clay">
-                      {section.title}
-                    </h3>
-                    {section.items.map((item) => (
-                      <a
-                        key={item.href}
-                        href={itemHref(item)}
-                        onClick={(event) => onItemClick(event, item)}
-                        className="flex min-h-11 items-center py-[7px] text-sm leading-[1.4] text-ink hover:text-warm-clay hover:underline"
-                      >
-                        {item.label}
-                      </a>
-                    ))}
-                  </div>
-                ))}
-              </div>
-              <a
-                href={groupHref(activeMobileGroup)}
-                onClick={(event) => onGroupClick(event, activeMobileGroup)}
-                className="mt-6 inline-block border-b border-warm-clay py-3 text-[13px] font-bold text-ink hover:text-warm-clay"
-              >
-                Esplora tutta la collezione
-              </a>
-            </div>
-          ) : (
-            <>
-              <p className="mb-[15px] text-[10px] font-bold uppercase tracking-[2px] text-warm-clay">Esplora le collezioni</p>
-              <div>
-                {megaMenuGroups.map((group) => (
-                  <button
-                    key={group.id}
-                    type="button"
-                    onClick={() => setMobileGroup(group.id)}
-                    className={cn(
-                      "flex min-h-11 w-full items-center border-b border-border px-[5px] py-[15px] text-left text-[15px]",
-                      group.id === "offerte" ? "text-[#a03930]" : "text-ink",
-                    )}
-                  >
-                    {group.title}
-                  </button>
-                ))}
-              </div>
-              <div className="mt-6 border-t border-border">
-                {[...links, ["Homepage", "/"]].map(([label, href]) => (
-                  <a
-                    key={`${label}-${href}`}
-                    href={href}
-                    onClick={closeMenu}
-                    className="flex min-h-12 items-center border-b border-border py-3 text-sm font-bold uppercase tracking-[0.12em] hover:text-warm-clay"
-                  >
-                    {label}
-                  </a>
-                ))}
-              </div>
-            </>
-          )}
-        </nav>
-        {!activeMobileGroup && (
-          <div className="mt-6 space-y-3 pb-8">
-          <a
-            href={PHONE_HREF}
-            onClick={closeMenu}
-            className="flex min-h-12 items-center gap-3 border border-border px-5"
-          >
-            <Phone className="h-5 w-5 text-warm-clay" />
-            {PHONE_DISPLAY}
-          </a>
-          <a
-            href={WHATSAPP_HREF}
-            target="_blank"
-            rel="noreferrer"
-            onClick={closeMenu}
-            className="flex min-h-12 items-center gap-3 border border-border px-5"
-          >
-            <WhatsAppMark size={20} className="text-[#25D366]" />
-            WhatsApp
-          </a>
-          <a
-            href="#progetto"
-            onClick={closeMenu}
-            className="flex min-h-16 items-center justify-between rounded-full bg-warm-clay px-6 text-primary-foreground"
-          >
-            <span>
-              <small className="block text-[10px] uppercase tracking-[0.16em] opacity-80">
-                Partiamo dalla tua stanza
-              </small>
-              <strong className="mt-1 block text-base font-medium">Richiedi il progetto</strong>
-            </span>
-            <CalendarDays className="h-6 w-6" />
-          </a>
-          <a
-            href="https://artigianiincitta.it/shop/"
-            className="flex min-h-13 items-center justify-between rounded-full border border-ink/25 bg-warm-cream px-6 text-xs uppercase tracking-[0.14em]"
-          >
-            <span>Visita lo shop online</span>
-            <ShoppingBag className="h-5 w-5" />
-          </a>
-          </div>
-        )}
-      </div>
+      <AtelierMobileMenu
+        open={menuOpen}
+        onClose={closeMenu}
+        onWallBedPage={onWallBedPage}
+        initialGroup={initialGroup}
+      />
     </header>
+    </>
   );
 }
 

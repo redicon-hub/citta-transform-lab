@@ -68,6 +68,16 @@ export type MegaMenuGroup = {
 export type MegaMenuVisual = {
   image: string;
   tagline: string;
+  /** Line icon of the category in the mobile menu, as a 24×24 path. */
+  icon: string;
+};
+
+export type MegaMenuNeed = {
+  title: string;
+  description: string;
+  mobileTitle: string;
+  mobileDescription: string;
+  groupIds: string[];
 };
 
 const M = `${SITE}/milano`;
@@ -193,6 +203,7 @@ export const megaMenuGroups: MegaMenuGroup[] = [
       {
         title: "Tavoli",
         items: [
+          link("Tavoli trasformabili", `${M}/tavoli-trasformabili/`),
           link("Tavoli da pranzo", `${M}/tavolo-da-pranzo/`),
           link("Tavoli saliscendi", `${M}/tavolo-saliscendi/`),
           link("Tavolini da salotto", `${M}/tavoli-trasformabili/tavolo-trasformabile-tavolino-da-salotto/`),
@@ -332,37 +343,85 @@ export const megaMenuVisuals: Record<string, MegaMenuVisual> = {
   letti: {
     image: `${UP}/2020/02/letto-a-scomparsa-con-divano-penelope-parete-aperto-e1605201307619.jpg`,
     tagline: "Una stanza, infinite possibilità.",
+    icon: "M3 19V5h18v14M3 16h18M8 16V9h8v7",
   },
   "divani-letto": {
     image: `${UP}/2024/09/divano-letto-flap-aperto-materasso-17cm-vista-manhattan.jpg`,
     tagline: "Il comfort di un vero letto.",
+    icon: "M3 18v-6a2 2 0 0 1 4 0v3h10v-3a2 2 0 0 1 4 0v6H3m2 0v2m14-2v2M7 11V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3",
   },
   "divani-poltrone-pouf": {
     image: `${UP}/2019/01/harry-large-pouf-tondo-foto-in-velluto-rosso-con-vassoio-sopra-ad-utilizzo-tavolo-ambientato-con-poltrone-e-divani.jpg`,
     tagline: "Il comfort, su misura.",
+    icon: "M5 18v-5H3v-2a2 2 0 0 1 4 0v3h10v-3a2 2 0 0 1 4 0v2h-2v5H5m2 0v2m10-2v2M7 10V7q0-2 2-2h6q2 0 2 2v3",
   },
   "tavoli-consolle": {
     image: `${UP}/2019/02/catalogo-dei-tavoli-consolle-multi-funzione-trasformabili-35-1.jpg`,
     tagline: "Più spazio, quando serve.",
+    icon: "M3 9h18M5 9v11m14-11v11M3 7l3-3h12l3 3v2",
   },
   cucine: {
     image: `${UP}/2025/03/Cucine-su-misura.jpg`,
     tagline: "Ogni centimetro conta.",
+    icon: "M3 4h18v16H3zM3 12h18M9 4v8m6 0v8M6 8h1m10 8h1",
   },
   "zona-giorno": {
     image: `${UP}/2025/03/Letto-a-scomparsa-con-libreria-Nobu-chiuso-Clever-composizione-IM22-04.jpg`,
     tagline: "Soluzioni da vivere ogni giorno.",
+    icon: "M3 4h18v16H3zM3 13h18M8 7h8v4H8zM10 16h4",
   },
   "zona-notte": {
     image: `${UP}/2010/04/letto-a-scomparsa-verticale-con-divano-foto-con-sofa-angolare-boiserie-e-pensili-sospesi-foto-letto-aperto-vista-laterale-1.jpg`,
     tagline: "Progettata per il tuo riposo.",
+    icon: "M3 20V9m18 11v-7M3 17h18M3 11h6v6m0-4h10q2 0 2 2v2",
   },
   "bagni-lavanderie": {
     image: `${UP}/2025/08/bagni-lavanderie-su-misura-artigianiincitta.jpg`,
     tagline: "Ordine e funzionalità.",
+    icon: "M4 3h16v18H4zM4 7h16M8 5h.1M12 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10",
   },
   offerte: {
     image: `${UP}/2025/04/offerte-extra-20.jpg`,
     tagline: "Scopri le occasioni.",
+    icon: "M3 4h9l9 9-8 8-10-10V4m5 4h.1",
   },
 };
+
+/** The client's "Per esigenza" entry points: each need leads to the categories that answer it. */
+export const megaMenuNeeds: MegaMenuNeed[] = [
+  {
+    title: "Guadagnare spazio",
+    description: "Letti a scomparsa, cucine compatte e arredi trasformabili",
+    mobileTitle: "Guadagnare spazio",
+    mobileDescription: "Arredi intelligenti e trasformabili",
+    groupIds: ["letti", "tavoli-consolle", "cucine"],
+  },
+  {
+    title: "Dormire bene ogni notte",
+    description: "Divani letto, letti, materassi e reti",
+    mobileTitle: "Dormire bene",
+    mobileDescription: "Divani letto, letti e materassi",
+    groupIds: ["divani-letto", "zona-notte"],
+  },
+  {
+    title: "Arredare un ambiente",
+    description: "Zona giorno, zona notte, cucine e bagni",
+    mobileTitle: "Arredare un ambiente",
+    mobileDescription: "Soluzioni per tutta la casa",
+    groupIds: ["cucine", "zona-giorno", "zona-notte", "bagni-lavanderie"],
+  },
+  {
+    title: "Ospitare con comodità",
+    description: "Letti extra, pouf letto e poltrone letto",
+    mobileTitle: "Ospitare con comodità",
+    mobileDescription: "Posti letto extra e sedute",
+    groupIds: ["letti", "divani-letto", "divani-poltrone-pouf"],
+  },
+  {
+    title: "Organizzare la casa",
+    description: "Armadi, scarpiere e lavanderie",
+    mobileTitle: "Organizzare la casa",
+    mobileDescription: "Armadi, scarpiere e lavanderie",
+    groupIds: ["zona-giorno", "zona-notte", "bagni-lavanderie"],
+  },
+];

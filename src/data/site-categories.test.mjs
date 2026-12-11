@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { megaMenuGroups, megaMenuVisuals } from "./site-categories.ts";
+import { megaMenuGroups, megaMenuNeeds, megaMenuVisuals } from "./site-categories.ts";
 
 const titles = (group) => group.sections.map((section) => section.title);
 const labels = (group, title) =>
@@ -74,5 +74,16 @@ test("every entry has a destination and every category a photo and tagline", () 
         assert.match(item.href, /^https:\/\/artigianiincitta\.it\/.+\/$/, item.label);
       }
   }
-  assert.equal(count, 79);
+  assert.equal(count, 80);
+});
+
+test("the five needs lead to the categories the client chose", () => {
+  const need = (title) => megaMenuNeeds.find((entry) => entry.title === title).groupIds;
+  assert.equal(megaMenuNeeds.length, 5);
+  assert.deepEqual(need("Guadagnare spazio"), ["letti", "tavoli-consolle", "cucine"]);
+  assert.deepEqual(need("Dormire bene ogni notte"), ["divani-letto", "zona-notte"]);
+  assert.deepEqual(need("Arredare un ambiente"), ["cucine", "zona-giorno", "zona-notte", "bagni-lavanderie"]);
+  assert.deepEqual(need("Ospitare con comodità"), ["letti", "divani-letto", "divani-poltrone-pouf"]);
+  assert.deepEqual(need("Organizzare la casa"), ["zona-giorno", "zona-notte", "bagni-lavanderie"]);
+  assert.deepEqual(labels(byId("tavoli-consolle"), "Tavoli")[0], "Tavoli trasformabili");
 });
