@@ -71,7 +71,7 @@ function ProductPage() {
   const configuration = `${sizes.find((s) => s.id === c.size)?.label ?? "Letto Roma"} · Finitura ${c.finish} · Totale ${euro.format(total)}`;
 
   return (
-    <div className="bg-background pb-[calc(200px+env(safe-area-inset-bottom))] text-foreground md:pb-0">
+    <div className="bg-background pb-[calc(260px+env(safe-area-inset-bottom))] text-foreground md:pb-0">
       <CategoryHeader categoryLabel="Letti a scomparsa" />
       <main className="pt-[133px] md:pt-[129px]">
         <Intro total={total} />
@@ -104,9 +104,7 @@ function ProductPage() {
         </div>
         <a href="#riepilogo" className="rounded-full bg-ink px-4 py-2.5 text-sm font-semibold uppercase tracking-[0.04em] text-warm-cream">Riepilogo</a>
         </div>
-        <div className="[&_a]:text-xs [&_a]:font-semibold">
-          <ProductStickyContacts message={`Ciao, ho un dubbio sul letto Roma. ${configuration}`} />
-        </div>
+        <ProductStickyContacts message={`Ciao, ho un dubbio sul letto Roma. ${configuration}`} />
       </div>
       <CategoryFooter />
       <CategoryMobileBar />
@@ -324,9 +322,7 @@ function Summary({ c, total }: { c: RomaConfig; total: number }) {
         <div className="mt-6 flex shrink-0 flex-col gap-2 [&>a]:text-sm [&>a]:tracking-normal [&>a]:whitespace-normal [&>a]:text-center">
           <CategoryCta href={`${LIVE_URL}#configuratore`} tone="dark" track="product_add_to_cart">Aggiungi al carrello</CategoryCta>
           <CategoryCta href={`${WHATSAPP_HREF}?text=${encodeURIComponent(text)}`} tone="outline">Invia questa configurazione</CategoryCta>
-          <div className="[&_a]:text-xs [&_a]:font-semibold">
-            <ProductStickyContacts message={text} />
-          </div>
+          <ProductStickyContacts message={text} />
         </div>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
           Hai dubbi sulle misure? Chiama il <a href={PHONE_HREF} className="underline underline-offset-2">{PHONE_DISPLAY}</a>: un artigiano verifica la parete con te.

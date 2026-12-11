@@ -4,23 +4,23 @@ import { PHONE_HREF, WHATSAPP_HREF, WhatsAppMark } from "@/components/category-s
 
 export function ProductStickyContacts({ message }: { message: string }) {
   return (
-    <nav aria-label="Assistenza configurazione" className="grid grid-cols-3 gap-2">
-      <Button asChild variant="outline" size="sm" className="h-11 gap-1.5 rounded-none border-whatsapp/50 px-2 text-[11px] text-ink hover:border-whatsapp hover:bg-whatsapp/10 hover:text-ink">
+    <nav aria-label="Assistenza configurazione" className="grid grid-cols-2 gap-2">
+      <Button asChild variant="outline" className="h-13 gap-2 rounded-sm border-2 border-whatsapp bg-whatsapp/10 px-2 text-sm font-bold tracking-normal text-ink hover:bg-whatsapp/20 hover:text-ink [&_svg]:size-6">
         <a href={`${WHATSAPP_HREF}?text=${encodeURIComponent(message)}`} target="_blank" rel="noreferrer" title="Scrivici su WhatsApp">
-          <WhatsAppMark size={16} className="text-whatsapp" />
+          <WhatsAppMark size={24} className="text-whatsapp" />
           WhatsApp
         </a>
       </Button>
-      <Button asChild variant="outline" size="sm" className="h-11 gap-1.5 rounded-none px-2 text-[11px]">
+      <Button asChild variant="outline" className="h-13 gap-2 rounded-sm border-2 border-warm-clay bg-secondary px-2 text-sm font-bold tracking-normal text-ink hover:bg-secondary/80 hover:text-ink [&_svg]:size-6">
         <a href={PHONE_HREF} title="Chiama un esperto">
           <Phone aria-hidden="true" />
           Chiama
         </a>
       </Button>
-      <Button asChild variant="outline" size="sm" className="h-11 gap-1.5 rounded-none px-2 text-[11px]">
-        <a href="#progetto" title="Vai al modulo di contatto">
+      <Button asChild className="col-span-2 h-12 gap-2 rounded-sm bg-ink px-3 text-base font-bold tracking-normal text-warm-cream hover:bg-ink/90 [&_svg]:size-6">
+        <a href="#progetto" title="Contattaci">
           <Mail aria-hidden="true" />
-          Modulo
+          Contattaci
         </a>
       </Button>
     </nav>

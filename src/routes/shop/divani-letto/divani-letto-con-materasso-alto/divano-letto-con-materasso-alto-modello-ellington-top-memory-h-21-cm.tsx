@@ -85,7 +85,7 @@ function ProductPage() {
   const configuration = `${ellSizes.find((s) => s.id === c.size)?.label ?? "Ellington"}${ellingtonLines(c).map((line) => ` · ${line.label}`).join("")} · Totale ${euro.format(total)}`;
 
   return (
-    <div className="bg-background pb-[calc(200px+env(safe-area-inset-bottom))] text-foreground md:pb-0">
+    <div className="bg-background pb-[calc(260px+env(safe-area-inset-bottom))] text-foreground md:pb-0">
       <CategoryHeader categoryLabel="Divani letto" />
       <main className="pt-[133px] md:pt-[129px]">
         <Intro total={total} />
