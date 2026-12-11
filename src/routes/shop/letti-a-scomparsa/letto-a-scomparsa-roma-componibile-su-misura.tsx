@@ -181,7 +181,7 @@ function Choice({ selected, disabled, onClick, title, sub, price }: { selected: 
         selected ? "border-ink bg-ink text-warm-cream ring-1 ring-ink" : "border-border hover:border-ink/50")}>
       {selected && <Check className="absolute right-3 top-3 h-4 w-4 text-warm-cream" />}
       <span className="pr-6 text-sm font-medium">{title}</span>
-      {sub && <span className={cn("mt-0.5 text-xs", selected ? "text-warm-cream/70" : "text-muted-foreground")}>{sub}</span>}
+      {sub && <span className={cn("mt-1 text-[13px] leading-relaxed", selected ? "font-medium text-warm-cream" : "text-muted-foreground")}>{sub}</span>}
       {price !== undefined && <span className={cn("mt-1 text-xs", selected ? "text-warm-cream" : "text-warm-clay")}>{price > 0 ? `+ ${euro.format(price)}` : "Incluso"}</span>}
     </button>
   );
