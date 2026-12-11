@@ -6,6 +6,7 @@ import {
   Phone,
   RotateCcw,
   ShieldCheck,
+  ShoppingCart,
   Star,
   Truck,
 } from "lucide-react";
@@ -33,15 +34,15 @@ export function ProductPurchaseActions({
 
   return (
     <div className="mt-8">
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <CategoryCta href={`${liveUrl}#configuratore`} tone="dark" track="product_add_to_cart">
-          Aggiungi al carrello
+          <span className="inline-flex items-center justify-center gap-2"><ShoppingCart className="size-5 shrink-0" aria-hidden="true" />Aggiungi al carrello</span>
         </CategoryCta>
         <CategoryCta href="#progetto" tone="outline">
           Chiedi a un esperto
         </CategoryCta>
       </div>
-      <div className="mt-3 grid grid-cols-2 gap-3">
+      <div className="mt-4 grid grid-cols-2 gap-4">
         <a
           href={PHONE_HREF}
           data-track-event="product_phone_click"
@@ -229,7 +230,7 @@ export function ProductInquirySection({
             </div>
             <p className="mt-2 text-sm leading-relaxed text-warm-cream/80">{configuration}</p>
           </div>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <a
               href={PHONE_HREF}
               className="flex min-h-12 items-center justify-center gap-3 border border-warm-cream/25 px-4 text-sm hover:border-warm-clay hover:text-warm-clay"

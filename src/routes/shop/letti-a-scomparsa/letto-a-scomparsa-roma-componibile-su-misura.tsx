@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Check, Star } from "lucide-react";
+import { Check, ShoppingCart, Star } from "lucide-react";
 import {
   CategoryCta,
   CategoryFooter,
@@ -319,8 +319,8 @@ function Summary({ c, total }: { c: RomaConfig; total: number }) {
           <span className="text-3xl font-light">{euro.format(total)}</span>
         </div>
         <p className="mt-2 text-right text-sm text-muted-foreground">IVA inclusa</p>
-        <div className="mt-6 flex shrink-0 flex-col gap-2 [&>a]:text-sm [&>a]:tracking-normal [&>a]:whitespace-normal [&>a]:text-center">
-          <CategoryCta href={`${LIVE_URL}#configuratore`} tone="dark" track="product_add_to_cart">Aggiungi al carrello</CategoryCta>
+        <div className="mt-6 flex shrink-0 flex-col gap-4 [&>a]:text-sm [&>a]:tracking-normal [&>a]:whitespace-normal [&>a]:text-center">
+          <CategoryCta href={`${LIVE_URL}#configuratore`} tone="dark" track="product_add_to_cart"><span className="inline-flex items-center justify-center gap-2"><ShoppingCart className="size-5 shrink-0" aria-hidden="true" />Aggiungi al carrello</span></CategoryCta>
           <CategoryCta href={`${WHATSAPP_HREF}?text=${encodeURIComponent(text)}`} tone="outline">Invia questa configurazione</CategoryCta>
           <ProductStickyContacts message={text} />
         </div>
