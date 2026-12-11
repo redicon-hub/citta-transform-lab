@@ -16,10 +16,10 @@ import { cn } from "@/lib/utils";
 import {
   megaMenuGroups,
   megaMenuVisuals,
-  orderedMegaMenuGroups,
   selectWallBedSubcategory,
   WALL_BED_PATH,
-  type MegaMenuEntry,
+  type MegaMenuGroup,
+  type MegaMenuItem,
 } from "@/data/site-categories";
 
 export const PHONE_DISPLAY = "02 3993 0866";
@@ -78,15 +78,6 @@ export function CategoryCta({
   );
 }
 
-type MobileMenuGroup = {
-  id: string;
-  title: string;
-  featured: boolean;
-  parent: [string, string];
-  items: [string, string][];
-  entries: MegaMenuEntry[];
-};
-
 export function CategoryHeader({
   categoryLabel,
   onWallBedPage = false,
@@ -104,6 +95,7 @@ export function CategoryHeader({
   const megaTriggerRef = useRef<HTMLButtonElement>(null);
   const mobileTriggerRef = useRef<HTMLButtonElement>(null);
   const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const groupTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -140,6 +132,7 @@ export function CategoryHeader({
   useEffect(
     () => () => {
       if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+      if (groupTimerRef.current) clearTimeout(groupTimerRef.current);
     },
     [],
   );
@@ -183,41 +176,59 @@ export function CategoryHeader({
     onWallBedPage ? "#modelli" : `${WALL_BED_PATH}?sottocategoria=${slug}`;
   const allBedsHref = onWallBedPage ? "#modelli" : WALL_BED_PATH;
 
-  const mobileGroups: MobileMenuGroup[] = orderedMegaMenuGroups.map((group) => ({
-    id: group.id,
-    title: group.title,
-    featured: group.featured === true,
-    parent: [
-      group.id === "letti" ? "Tutti i letti a scomparsa" : `Vai a ${group.title}`,
-      group.id === "letti" ? allBedsHref : group.href,
-    ],
-    items: group.items,
-    entries: group.entries ?? [],
-  }));
   const activeGroup = megaMenuGroups.find((group) => group.id === activeMegaGroup) ?? megaMenuGroups[0]!;
   const activeVisual = megaMenuVisuals[activeGroup.id]!;
-  const activeMobileGroup = mobileGroups.find((group) => group.id === mobileGroup);
+  const activeMobileGroup = megaMenuGroups.find((group) => group.id === mobileGroup);
 
-  const megaGroupButton = (group: (typeof megaMenuGroups)[number]) => (
+  const itemHref = (item: MegaMenuItem) => (item.wallBedSlug ? subHref(item.wallBedSlug) : item.href);
+  const onItemClick = (event: React.MouseEvent, item: MegaMenuItem) => {
+    if (item.wallBedSlug && onWallBedPage) {
+      event.preventDefault();
+      pickSub(item.wallBedSlug);
+    } else {
+      setMegaOpen(false);
+      closeMenu();
+    }
+  };
+  const groupHref = (group: MegaMenuGroup) => (group.id === "letti" ? allBedsHref : group.href);
+  const onGroupClick = (event: React.MouseEvent, group: MegaMenuGroup) => {
+    if (group.id === "letti" && onWallBedPage) {
+      event.preventDefault();
+      pickSub("tutti");
+    } else {
+      setMegaOpen(false);
+      closeMenu();
+    }
+  };
+  // Hovering a category switches it after a short pause, so crossing the list does not flicker.
+  const scheduleGroup = (id: string) => {
+    if (groupTimerRef.current) clearTimeout(groupTimerRef.current);
+    groupTimerRef.current = setTimeout(() => setActiveMegaGroup(id), 220);
+  };
+  const cancelGroup = () => {
+    if (groupTimerRef.current) clearTimeout(groupTimerRef.current);
+  };
+
+  const megaGroupButton = (group: MegaMenuGroup) => (
     <button
       key={group.id}
       type="button"
       aria-pressed={activeGroup.id === group.id}
       aria-controls="category-mega-group-panel"
-      onMouseEnter={() => setActiveMegaGroup(group.id)}
+      onMouseEnter={() => scheduleGroup(group.id)}
+      onMouseLeave={cancelGroup}
       onFocus={() => setActiveMegaGroup(group.id)}
-      onClick={() => setActiveMegaGroup(group.id)}
+      onClick={() => {
+        cancelGroup();
+        setActiveMegaGroup(group.id);
+      }}
       className={cn(
-        "flex min-h-12 w-full items-center justify-between gap-3 border-l-2 px-4 text-left text-[15px] font-semibold transition-colors",
-        activeGroup.id === group.id
-          ? "border-warm-clay bg-secondary text-warm-clay"
-          : group.featured
-            ? "border-warm-clay/40 bg-warm-cream text-ink hover:bg-secondary"
-            : "border-transparent text-ink hover:bg-secondary",
+        "flex min-h-11 w-full items-center rounded-[2px] px-2.5 py-3 text-left text-[15px] transition-colors",
+        activeGroup.id === group.id ? "bg-secondary font-bold" : "hover:bg-secondary/60",
+        group.id === "offerte" ? "text-[#a03930]" : activeGroup.id === group.id ? "text-warm-clay" : "text-ink",
       )}
     >
-      <span>{group.title}</span>
-      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+      {group.title}
     </button>
   );
 
@@ -361,128 +372,75 @@ export function CategoryHeader({
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
-                <div className="mx-auto grid max-w-[1600px] grid-cols-12 gap-8 px-12 py-8 normal-case tracking-normal">
-                  <div className="col-span-3 border-r border-border pr-6">
-                    <div className="px-4 text-eyebrow font-bold text-warm-clay">Esplora le collezioni</div>
-                    <div className="mt-4 space-y-1">{orderedMegaMenuGroups.map(megaGroupButton)}</div>
+                <div className="mx-auto grid max-w-[1600px] grid-cols-[210px_minmax(0,1fr)] items-start gap-6 px-12 pb-[30px] pt-[27px] normal-case tracking-normal min-[1101px]:grid-cols-[255px_minmax(0,1fr)_230px] min-[1101px]:gap-[34px]">
+                  <div className="self-stretch border-r border-border pr-[19px]">
+                    <p className="mb-[15px] text-[10px] font-bold uppercase tracking-[2px] text-warm-clay">Esplora le collezioni</p>
+                    <div>{megaMenuGroups.map(megaGroupButton)}</div>
                   </div>
 
                   <section
                     id="category-mega-group-panel"
                     aria-label={`Sottocategorie: ${activeGroup.title}`}
-                    className="col-span-9 min-w-0 xl:col-span-6"
+                    className="min-w-0"
                   >
-                    <div className="border-b border-border pb-5">
-                      <div className="text-eyebrow font-bold text-warm-clay">Le nostre soluzioni</div>
-                      <h2 className="mt-2 font-display text-4xl font-medium leading-tight text-ink">
-                        {activeGroup.title}
-                      </h2>
-                    </div>
-
-                    {activeGroup.entries ? (
-                      <div className="mt-6 grid content-start gap-x-7 gap-y-7 md:grid-cols-2 2xl:grid-cols-3">
-                        {activeGroup.entries.map((entry) => (
-                          <section key={entry.href} className="min-w-0">
-                            <a
-                              href={entry.href}
-                              onClick={() => setMegaOpen(false)}
-                              className="group flex min-h-12 items-center justify-between gap-3 border-b border-ink/30 py-3 text-base font-bold leading-snug text-ink transition-colors hover:text-warm-clay"
-                            >
-                              <span>{entry.title}</span>
-                              <ArrowRight className="h-4 w-4 shrink-0 text-warm-clay transition-transform group-hover:translate-x-1" />
-                            </a>
-                            {entry.items && (
-                              <ul className="ml-3 border-l border-border pl-4">
-                                {entry.items.map(([label, href]) => (
-                                  <li key={href}>
-                                    <a
-                                      href={href}
-                                      onClick={() => setMegaOpen(false)}
-                                      className="flex min-h-11 items-center py-2 text-[15px] font-medium leading-snug text-ink transition-colors hover:text-warm-clay"
-                                    >
-                                      {label}
-                                    </a>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </section>
-                        ))}
-                      </div>
-                    ) : activeGroup.items.length > 0 ? (
-                      <ul
-                        className={cn(
-                          "mt-6 grid content-start gap-x-7",
-                          activeGroup.items.length > 6 ? "md:grid-cols-2 2xl:grid-cols-3" : "md:grid-cols-2",
-                        )}
-                      >
-                        {activeGroup.items.map(([label, target]) => (
-                          <li key={target}>
-                            <a
-                              href={activeGroup.id === "letti" ? subHref(target) : target}
-                              onClick={(event) => {
-                                if (activeGroup.id === "letti" && onWallBedPage) {
-                                  event.preventDefault();
-                                  pickSub(target);
-                                } else {
-                                  setMegaOpen(false);
-                                }
-                              }}
-                              className="group flex min-h-12 items-center justify-between gap-3 border-b border-border/60 py-3 text-[15px] font-medium leading-snug text-ink transition-colors hover:text-warm-clay"
-                            >
-                              <span>{label}</span>
-                              <ArrowRight
-                                className="h-4 w-4 shrink-0 text-warm-clay transition-transform group-hover:translate-x-1"
-                                aria-hidden="true"
-                              />
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className="mt-6 max-w-lg text-base font-medium leading-relaxed text-ink">
-                        Scopri tutte le proposte disponibili in questa collezione.
-                      </p>
-                    )}
-
-                    <a
-                      href={activeGroup.id === "letti" ? allBedsHref : activeGroup.href}
-                      onClick={(event) => {
-                        setMegaOpen(false);
-                        if (activeGroup.id === "letti" && onWallBedPage) {
-                          event.preventDefault();
-                          pickSub("tutti");
-                        }
-                      }}
-                      className="group mt-7 inline-flex min-h-12 items-center gap-4 border-b border-warm-clay py-3 text-sm font-bold uppercase tracking-[0.08em] text-ink transition-colors hover:text-warm-clay"
+                    <p className="mb-[15px] text-[10px] font-bold uppercase tracking-[2px] text-warm-clay">Le nostre soluzioni</p>
+                    <h2 className="mb-[18px] font-display text-[37px] font-normal leading-tight text-ink">
+                      {activeGroup.title}
+                    </h2>
+                    <div
+                      className={cn(
+                        "grid grid-cols-2 items-start gap-5",
+                        activeGroup.sections.length < 4 && "min-[1350px]:grid-cols-3",
+                      )}
                     >
-                      {activeGroup.id === "letti" ? "Tutti i letti a scomparsa" : "Esplora tutta la collezione"}
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                      {activeGroup.sections.map((section) => (
+                        <div key={section.title} className="min-w-0">
+                          <h3 className="mb-2.5 border-b border-border pb-[7px] font-sans text-[11px] font-bold uppercase leading-[1.4] tracking-[1px] text-warm-clay">
+                            {section.title}
+                          </h3>
+                          {section.items.map((item) => (
+                            <a
+                              key={item.href}
+                              href={itemHref(item)}
+                              onClick={(event) => onItemClick(event, item)}
+                              className="block py-[7px] text-sm leading-[1.4] text-ink hover:text-warm-clay hover:underline"
+                            >
+                              {item.label}
+                            </a>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                    <a
+                      href={groupHref(activeGroup)}
+                      onClick={(event) => onGroupClick(event, activeGroup)}
+                      className="mt-6 inline-block border-b border-warm-clay py-3 text-[13px] font-bold text-ink hover:text-warm-clay hover:underline"
+                    >
+                      Esplora tutta la collezione
                     </a>
                   </section>
 
-                  <aside className="hidden min-w-0 self-stretch bg-warm-cream p-5 xl:col-span-3 xl:flex xl:flex-col">
+                  <aside className="hidden min-h-[300px] min-w-0 flex-col justify-center gap-3.5 self-stretch bg-warm-cream p-6 min-[1101px]:flex">
                     <img
                       src={activeVisual.image}
                       alt={`${activeGroup.title} — Artigiani in Città`}
                       loading="lazy"
                       decoding="async"
-                      className="aspect-[4/3] w-full object-cover"
+                      className="h-[130px] w-full object-cover"
                     />
-                    <div className="text-eyebrow mt-6 font-bold text-warm-clay">Artigiani in Città</div>
-                    <h3 className="mt-3 font-display text-3xl font-medium leading-tight text-ink">
+                    <p className="text-[10px] font-bold uppercase tracking-[2px] text-warm-clay">Artigiani in Città</p>
+                    <h3 className="font-display text-[29px] font-normal leading-[1.05] text-ink">
                       {activeVisual.tagline}
                     </h3>
-                    <p className="mt-4 text-[15px] font-medium leading-relaxed text-ink">
-                      {activeVisual.description}
+                    <p className="text-[13px] leading-normal text-ink/75">
+                      Progettiamo soluzioni salvaspazio per le esigenze della tua casa.
                     </p>
                     <a
                       href="#progetto"
                       onClick={() => setMegaOpen(false)}
-                      className="group mt-auto inline-flex min-h-12 items-center justify-between gap-3 border-b border-warm-clay pt-6 text-left text-sm font-bold text-ink transition-colors hover:text-warm-clay"
+                      className="border-b border-warm-clay py-2 text-xs font-bold text-ink hover:text-warm-clay"
                     >
-                      Richiedi una consulenza gratuita
-                      <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                      Richiedi una consulenza
                     </a>
                   </aside>
                 </div>
@@ -535,108 +493,56 @@ export function CategoryHeader({
               <button
                 type="button"
                 onClick={() => setMobileGroup(null)}
-                className="group mb-6 inline-flex min-h-11 items-center gap-3 text-sm font-bold text-warm-clay"
+                className="mb-5 inline-flex min-h-11 items-center text-[15px] text-warm-clay underline underline-offset-4"
               >
-                <ArrowRight className="h-4 w-4 rotate-180 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
                 Tutti i prodotti
               </button>
-              <div className="text-eyebrow font-bold text-warm-clay">Le nostre soluzioni</div>
-              <h2 className="mt-2 border-b border-border pb-5 font-display text-4xl font-medium text-ink">
+              <p className="mb-[15px] text-[10px] font-bold uppercase tracking-[2px] text-warm-clay">Le nostre soluzioni</p>
+              <h2 className="mb-[18px] font-display text-[37px] font-normal leading-tight text-ink">
                 {activeMobileGroup.title}
               </h2>
-              <a
-                href={activeMobileGroup.parent[1]}
-                onClick={(event) => {
-                  if (activeMobileGroup.id === "letti" && onWallBedPage) {
-                    event.preventDefault();
-                    pickSub("tutti");
-                  } else {
-                    closeMenu();
-                  }
-                }}
-                className="mt-5 flex min-h-13 items-center justify-between gap-4 bg-warm-clay px-5 text-sm font-bold text-primary-foreground"
-              >
-                {activeMobileGroup.parent[0]}
-                <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
-              </a>
-              <ul className="mt-5 grid gap-1">
-                {activeMobileGroup.entries.length > 0
-                  ? activeMobileGroup.entries.map((entry) => (
-                      <li key={entry.href}>
-                        <a
-                          href={entry.href}
-                          onClick={closeMenu}
-                          className="flex min-h-12 items-center justify-between gap-4 border-b border-border py-2 text-base font-bold text-ink hover:text-warm-clay"
-                        >
-                          {entry.title}
-                          <ArrowRight className="h-4 w-4 shrink-0 text-warm-clay" aria-hidden="true" />
-                        </a>
-                        {entry.items && (
-                          <ul className="mb-3 ml-3 border-l border-border pl-4">
-                            {entry.items.map(([label, href]) => (
-                              <li key={href}>
-                                <a
-                                  href={href}
-                                  onClick={closeMenu}
-                                  className="flex min-h-11 items-center py-1.5 text-base font-medium text-ink hover:text-warm-clay"
-                                >
-                                  {label}
-                                </a>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </li>
-                    ))
-                  : activeMobileGroup.items.map(([label, target]) => (
-                      <li key={target}>
-                        <a
-                          href={activeMobileGroup.id === "letti" ? subHref(target) : target}
-                          onClick={(event) => {
-                            if (activeMobileGroup.id === "letti" && onWallBedPage) {
-                              event.preventDefault();
-                              pickSub(target);
-                            } else {
-                              closeMenu();
-                            }
-                          }}
-                          className="flex min-h-12 items-center justify-between gap-4 border-b border-border py-2 text-base font-medium text-ink hover:text-warm-clay"
-                        >
-                          {label}
-                          <ArrowRight className="h-4 w-4 shrink-0 text-warm-clay" aria-hidden="true" />
-                        </a>
-                      </li>
+              <div className="grid gap-[25px]">
+                {activeMobileGroup.sections.map((section) => (
+                  <div key={section.title}>
+                    <h3 className="mb-2.5 border-b border-border pb-[7px] font-sans text-[11px] font-bold uppercase leading-[1.4] tracking-[1px] text-warm-clay">
+                      {section.title}
+                    </h3>
+                    {section.items.map((item) => (
+                      <a
+                        key={item.href}
+                        href={itemHref(item)}
+                        onClick={(event) => onItemClick(event, item)}
+                        className="flex min-h-11 items-center py-[7px] text-sm leading-[1.4] text-ink hover:text-warm-clay hover:underline"
+                      >
+                        {item.label}
+                      </a>
                     ))}
-              </ul>
+                  </div>
+                ))}
+              </div>
               <a
-                href="#progetto"
-                onClick={closeMenu}
-                className="mt-7 flex min-h-13 items-center justify-between gap-4 border border-ink px-5 text-sm font-bold text-ink"
+                href={groupHref(activeMobileGroup)}
+                onClick={(event) => onGroupClick(event, activeMobileGroup)}
+                className="mt-6 inline-block border-b border-warm-clay py-3 text-[13px] font-bold text-ink hover:text-warm-clay"
               >
-                Richiedi una consulenza gratuita
-                <CalendarDays className="h-5 w-5 shrink-0 text-warm-clay" aria-hidden="true" />
+                Esplora tutta la collezione
               </a>
             </div>
           ) : (
             <>
-              <div className="px-1 pb-3 text-eyebrow font-bold text-warm-clay">Esplora le collezioni</div>
-              <div className="border-t border-border">
-                {mobileGroups.map((group) => (
+              <p className="mb-[15px] text-[10px] font-bold uppercase tracking-[2px] text-warm-clay">Esplora le collezioni</p>
+              <div>
+                {megaMenuGroups.map((group) => (
                   <button
                     key={group.id}
                     type="button"
                     onClick={() => setMobileGroup(group.id)}
-                    className="flex min-h-16 w-full items-center justify-between gap-4 border-b border-border px-1 py-3 text-left font-display text-2xl text-ink"
+                    className={cn(
+                      "flex min-h-11 w-full items-center border-b border-border px-[5px] py-[15px] text-left text-[15px]",
+                      group.id === "offerte" ? "text-[#a03930]" : "text-ink",
+                    )}
                   >
-                    <span className="flex flex-col gap-1">
-                      <span>{group.title}</span>
-                      {group.featured && (
-                        <span className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-warm-clay">
-                          In evidenza
-                        </span>
-                      )}
-                    </span>
-                    <ArrowRight className="h-5 w-5 shrink-0 text-warm-clay" aria-hidden="true" />
+                    {group.title}
                   </button>
                 ))}
               </div>
@@ -646,10 +552,9 @@ export function CategoryHeader({
                     key={`${label}-${href}`}
                     href={href}
                     onClick={closeMenu}
-                    className="group flex min-h-12 items-center justify-between border-b border-border py-3 text-sm font-bold uppercase tracking-[0.12em] hover:text-warm-clay"
+                    className="flex min-h-12 items-center border-b border-border py-3 text-sm font-bold uppercase tracking-[0.12em] hover:text-warm-clay"
                   >
                     {label}
-                    <ArrowRight className="h-4 w-4 text-warm-clay" aria-hidden="true" />
                   </a>
                 ))}
               </div>

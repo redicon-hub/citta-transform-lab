@@ -37,3 +37,7 @@
 - [x] Reduce mobile spacing and verify navigation at narrow widths.
 - [ ] Existing forms do not deliver requests; enabling delivery requires a connected service, outside this presentation revision.
 - [ ] Remove external floating widgets on the online site; they are not present or managed in this project.
+# Megamenu from the client's updated prototype
+- [x] Use the client's nine categories, grouped subcategories and labels.
+- [x] Remove arrows and featured priorities; match the prototype's sizes.
+- [x] Verify desktop and mobile navigation.
