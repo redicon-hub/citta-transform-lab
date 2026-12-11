@@ -63,6 +63,12 @@ export type MegaMenuGroup = {
   featured?: boolean;
 };
 
+export type MegaMenuVisual = {
+  image: string;
+  tagline: string;
+  description: string;
+};
+
 const wallBedMenuItems: [string, string][] = [
   ["Letto a scomparsa verticale", "letto-a-scomparsa-verticale"],
   ["Letto a scomparsa orizzontale", "letto-a-scomparsa-orizzontale"],
@@ -252,3 +258,82 @@ export const megaMenuGroups: MegaMenuGroup[] = [
     items: [],
   },
 ];
+
+/** Presentation order from the approved prototype; Sedute and Complementi remain available too. */
+export const megaMenuCategoryOrder = [
+  "letti",
+  "divani-letto",
+  "divani-poltrone-pouf",
+  "tavoli-consolle",
+  "cucine",
+  "zona-giorno",
+  "zona-notte",
+  "bagni-lavanderie",
+  "sedute",
+  "complementi",
+  "offerte",
+];
+
+export const orderedMegaMenuGroups = megaMenuCategoryOrder.flatMap((id) => {
+  const group = megaMenuGroups.find((candidate) => candidate.id === id);
+  return group ? [group] : [];
+});
+
+/** Authentic store photography and editorial copy for the megamenu's visual area. */
+export const megaMenuVisuals: Record<string, MegaMenuVisual> = {
+  letti: {
+    image: `${UP}/2020/02/letto-a-scomparsa-con-divano-penelope-parete-aperto-e1605201307619.jpg`,
+    tagline: "Una stanza, infinite possibilità.",
+    description: "Il letto c’è solo quando serve. Il resto del giorno, lo spazio torna a essere tuo.",
+  },
+  "divani-letto": {
+    image: `${UP}/2024/09/divano-letto-flap-aperto-materasso-17cm-vista-manhattan.jpg`,
+    tagline: "Il comfort di un vero letto.",
+    description: "Accoglienza quotidiana e riposo senza compromessi, progettati sulle tue misure.",
+  },
+  "tavoli-consolle": {
+    image: `${UP}/2019/02/catalogo-dei-tavoli-consolle-multi-funzione-trasformabili-35-1.jpg`,
+    tagline: "Più spazio, quando serve.",
+    description: "Piccoli ogni giorno, generosi quando arrivano gli ospiti: tu decidi la dimensione.",
+  },
+  "bagni-lavanderie": {
+    image: `${UP}/2025/08/bagni-lavanderie-su-misura-artigianiincitta.jpg`,
+    tagline: "Ordine e funzionalità.",
+    description: "Ogni centimetro lavora per te, con soluzioni su misura anche negli spazi più tecnici.",
+  },
+  "divani-poltrone-pouf": {
+    image: `${UP}/2019/01/harry-large-pouf-tondo-foto-in-velluto-rosso-con-vassoio-sopra-ad-utilizzo-tavolo-ambientato-con-poltrone-e-divani.jpg`,
+    tagline: "Il comfort, su misura.",
+    description: "Sedute, rivestimenti e meccanismi scelti intorno al tuo modo di vivere la casa.",
+  },
+  cucine: {
+    image: `${UP}/2025/03/Cucine-su-misura.jpg`,
+    tagline: "Ogni centimetro conta.",
+    description: "Cucine complete o a scomparsa, disegnate per rendere semplice anche lo spazio più piccolo.",
+  },
+  "zona-giorno": {
+    image: `${UP}/2025/03/Letto-a-scomparsa-con-libreria-Nobu-chiuso-Clever-composizione-IM22-04.jpg`,
+    tagline: "Soluzioni da vivere ogni giorno.",
+    description: "Librerie, pareti attrezzate e contenitori che mettono ordine con leggerezza.",
+  },
+  sedute: {
+    image: `${UP}/2025/04/Sedia-imbottita-per-sala-da-pranzo-Mirabella.jpg`,
+    tagline: "La misura giusta per stare insieme.",
+    description: "Sedie, sgabelli e poltroncine coordinate con i tuoi arredi e comode ogni giorno.",
+  },
+  complementi: {
+    image: `${UP}/2016/02/lampada-da-soffitto-vibro.jpg`,
+    tagline: "I dettagli fanno la casa.",
+    description: "Luce, materia e complementi scelti per completare il tuo ambiente con personalità.",
+  },
+  "zona-notte": {
+    image: `${UP}/2010/04/letto-a-scomparsa-verticale-con-divano-foto-con-sofa-angolare-boiserie-e-pensili-sospesi-foto-letto-aperto-vista-laterale-1.jpg`,
+    tagline: "Progettata per il tuo riposo.",
+    description: "Camere, letti e armadi su misura per uno spazio accogliente, ordinato e davvero tuo.",
+  },
+  offerte: {
+    image: `${UP}/2025/04/offerte-extra-20.jpg`,
+    tagline: "Scopri le occasioni.",
+    description: "Una selezione di proposte e soluzioni disponibili a condizioni speciali.",
+  },
+};

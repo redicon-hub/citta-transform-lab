@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { megaMenuGroups } from "./site-categories.ts";
+import { megaMenuGroups, megaMenuVisuals, orderedMegaMenuGroups } from "./site-categories.ts";
 
 test("the megamenu highlights the four requested departments", () => {
   assert.deepEqual(
@@ -37,4 +37,34 @@ test("Zona notte preserves every live parent and nested submenu", () => {
   assert.deepEqual(children["Letti"], ["Letti imbottiti", "Letti in ferro battuto", "Letti in legno"]);
   assert.deepEqual(children["Materassi e cuscini"], ["Materasso"]);
   assert.deepEqual(children["Reti ortopediche"], ["Rete ortopedica fissa", "Rete ortopedica con movimento"]);
+});
+
+test("the approved category order retains every existing department", () => {
+  assert.equal(orderedMegaMenuGroups.length, megaMenuGroups.length);
+  assert.deepEqual(
+    orderedMegaMenuGroups.map((group) => group.id),
+    [
+      "letti",
+      "divani-letto",
+      "divani-poltrone-pouf",
+      "tavoli-consolle",
+      "cucine",
+      "zona-giorno",
+      "zona-notte",
+      "bagni-lavanderie",
+      "sedute",
+      "complementi",
+      "offerte",
+    ],
+  );
+});
+
+test("every menu category has real photography and a consultation message", () => {
+  for (const group of megaMenuGroups) {
+    const visual = megaMenuVisuals[group.id];
+    assert.ok(visual, `Missing visual for ${group.id}`);
+    assert.match(visual.image, /^https:\/\/artigianiincitta\.it\/wp-content\/uploads\//);
+    assert.ok(visual.tagline.length > 10);
+    assert.ok(visual.description.length > 30);
+  }
 });

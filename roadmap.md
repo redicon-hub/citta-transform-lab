@@ -1,3 +1,10 @@
+# Premium megamenu prototype integration
+- [x] Reproduce the supplied three-area desktop megamenu without changing the shared header identity.
+- [x] Preserve every live category, nested subcategory, direct parent link and local catalog behavior.
+- [x] Add deliberate hover/click opening, keyboard dismissal, outside-click and explicit close controls.
+- [x] Replace mobile accordions with the prototype's full-screen category/subcategory flow.
+- [x] Verify desktop and mobile navigation, imagery, local filters and existing automated tests.
+
 # Megamenu revision
 - [x] Read the current category hierarchy from the live Artigiani in Città menu.
 - [x] Rebuild the shared custom-page megamenu with every live category and subcategory.
