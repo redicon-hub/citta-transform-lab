@@ -75,12 +75,14 @@ function ProductPage() {
       <CategoryHeader categoryLabel="Letti a scomparsa" />
       <main className="pt-[133px] md:pt-[129px]">
         <Intro total={total} />
-        <ProductReviewsStrip />
+        <div className="[&_figcaption]:text-sm [&_p]:text-sm [&_a_span]:whitespace-normal [&_a_span]:text-sm [&_a_span]:leading-relaxed">
+          <ProductReviewsStrip />
+        </div>
         <section id="configuratore" className="scroll-mt-36 border-t border-border bg-secondary/40 px-6 py-16 md:scroll-mt-40 md:px-16 md:py-24">
           <div className="mx-auto max-w-[1400px]">
             <div className="text-eyebrow text-warm-clay">— Configuratore</div>
             <h2 className="mt-3 font-display text-4xl font-light leading-tight md:text-6xl">Componi il tuo Roma.</h2>
-            <p className="mt-4 max-w-xl text-sm font-light leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-xl text-base font-normal leading-relaxed text-muted-foreground">
               Ogni scelta aggiorna il prezzo. Le opzioni non compatibili si disattivano da sole.
             </p>
             <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
@@ -90,17 +92,21 @@ function ProductPage() {
           </div>
         </section>
         <Details />
-        <ProductInquirySection productName="il letto a scomparsa Roma" configuration={configuration} />
+        <div className="[&_label]:text-sm [&_label]:font-medium [&_p]:text-base [&_p]:font-normal [&_button]:text-sm [&_button]:font-semibold">
+          <ProductInquirySection productName="il letto a scomparsa Roma" configuration={configuration} />
+        </div>
       </main>
       <div className="fixed inset-x-0 bottom-[calc(76px+env(safe-area-inset-bottom))] z-30 space-y-2 border-t border-border bg-background/95 px-5 py-3 backdrop-blur md:hidden">
         <div className="flex items-center justify-between gap-3">
         <div>
-          <div className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">Totale configurazione</div>
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">Totale configurazione</div>
           <div className="text-lg font-medium">{euro.format(total)}</div>
         </div>
-        <a href="#riepilogo" className="rounded-full bg-ink px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.1em] text-warm-cream">Riepilogo</a>
+        <a href="#riepilogo" className="rounded-full bg-ink px-4 py-2.5 text-sm font-semibold uppercase tracking-[0.04em] text-warm-cream">Riepilogo</a>
         </div>
-        <ProductStickyContacts message={`Ciao, ho un dubbio sul letto Roma. ${configuration}`} />
+        <div className="[&_a]:text-xs [&_a]:font-semibold">
+          <ProductStickyContacts message={`Ciao, ho un dubbio sul letto Roma. ${configuration}`} />
+        </div>
       </div>
       <CategoryFooter />
       <CategoryMobileBar />
@@ -113,14 +119,14 @@ function Intro({ total }: { total: number }) {
   const img = gallery[active] ?? gallery[0];
   return (
     <section className="px-6 pb-16 pt-6 md:px-16 md:pb-24 md:pt-10">
-      <nav aria-label="Percorso" className="mx-auto mb-6 max-w-[1400px] text-xs text-muted-foreground">
+      <nav aria-label="Percorso" className="mx-auto mb-6 max-w-[1400px] text-sm text-muted-foreground">
         <a href="/" className="hover:text-ink">Home</a> / <a href="/milano/letti-a-scomparsa/" className="hover:text-ink">Letti a scomparsa</a> / <span className="text-ink">Roma</span>
       </nav>
       <div className="mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16">
         <div>
           <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
             {img && <img src={img.src} alt={img.alt} className="h-full w-full object-cover" fetchPriority="high" />}
-            <span className="absolute left-4 top-4 bg-warm-clay px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-white">In offerta</span>
+            <span className="absolute left-4 top-4 bg-warm-clay px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-white">In offerta</span>
           </div>
           <div className="mt-3 grid grid-cols-6 gap-2">
             {gallery.map((g, i) => (
@@ -135,23 +141,27 @@ function Intro({ total }: { total: number }) {
           <div className="text-eyebrow text-muted-foreground">Letto a scomparsa verticale · su misura</div>
           <h1 className="mt-4 font-display text-5xl font-extralight leading-[1.02] md:text-7xl">Roma</h1>
           <p className="mt-2 font-display text-xl font-light text-muted-foreground">Componibile, con divano, librerie e armadi.</p>
-          <div className="mt-5 flex items-center gap-2 text-sm">
+          <div className="mt-5 flex items-center gap-2 text-base">
             <span className="flex text-warm-clay">{Array.from({ length: 5 }, (_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}</span>
             5,0 · 2 recensioni
           </div>
           <div className="mt-8 border-y border-border py-6">
-            <div className="text-xs uppercase tracking-[0.14em] text-muted-foreground">A partire da</div>
+            <div className="text-sm font-semibold uppercase tracking-[0.06em] text-muted-foreground">A partire da</div>
             <div className="mt-1 flex items-baseline gap-3">
               <span className="text-4xl font-light">{euro.format(ROMA_BASE_PRICE)}</span>
               <span className="text-sm text-muted-foreground line-through">{euro.format(ROMA_REGULAR_PRICE)}</span>
             </div>
-            <div className="mt-2 text-xs text-muted-foreground">IVA inclusa · rate a tasso zero da 400 € · la tua configurazione: <strong className="font-medium text-ink">{euro.format(total)}</strong></div>
+            <div className="mt-2 text-sm leading-relaxed text-muted-foreground">IVA inclusa · rate a tasso zero da 400 € · la tua configurazione: <strong className="font-medium text-ink">{euro.format(total)}</strong></div>
           </div>
-          <p className="mt-6 text-base font-light leading-relaxed text-muted-foreground">
+          <p className="mt-6 text-base font-normal leading-relaxed text-muted-foreground">
             Il letto a scomparsa Roma è la soluzione pratica e completa di ogni comfort che rivoluzionerà il tuo modo di vivere la casa. È componibile, personalizzabile e realizzabile su misura.
           </p>
-          <ProductPurchaseActions productName="il letto a scomparsa Roma" liveUrl={LIVE_URL} />
-          <ProductAssurances />
+          <div className="[&_a]:text-sm [&_a]:tracking-normal [&_a]:whitespace-normal [&_a]:text-center">
+            <ProductPurchaseActions productName="il letto a scomparsa Roma" liveUrl={LIVE_URL} />
+          </div>
+          <div className="[&_li]:text-sm [&_strong]:font-bold [&_a]:text-sm [&_a]:tracking-normal [&_h2]:font-semibold">
+            <ProductAssurances />
+          </div>
         </div>
       </div>
     </section>
@@ -163,10 +173,10 @@ function Step({ n, title, hint, children }: { n: number; title: string; hint?: s
     <fieldset className="border-t border-border pt-6">
       <legend className="sr-only">{title}</legend>
       <div className="flex items-baseline gap-4">
-        <span className="font-display text-2xl font-extralight text-warm-clay">{String(n).padStart(2, "0")}</span>
+        <span className="font-display text-3xl font-medium text-warm-clay">{String(n).padStart(2, "0")}</span>
         <div>
-          <h3 className="text-sm font-medium uppercase tracking-[0.12em]">{title}</h3>
-          {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
+          <h3 className="text-lg font-bold uppercase tracking-[0.04em]">{title}</h3>
+          {hint && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{hint}</p>}
         </div>
       </div>
       <div className="mt-5">{children}</div>
@@ -177,12 +187,12 @@ function Step({ n, title, hint, children }: { n: number; title: string; hint?: s
 function Choice({ selected, disabled, onClick, title, sub, price }: { selected: boolean; disabled?: boolean; onClick: () => void; title: string; sub?: string; price?: number }) {
   return (
     <button type="button" aria-pressed={selected} disabled={disabled} onClick={onClick}
-      className={cn("relative flex min-h-16 flex-col items-start justify-center border bg-background px-4 py-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-35",
+      className={cn("relative flex min-h-24 flex-col items-start justify-center border bg-background px-4 py-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-35",
         selected ? "border-ink bg-ink text-warm-cream ring-1 ring-ink" : "border-border hover:border-ink/50")}>
       {selected && <Check className="absolute right-3 top-3 h-4 w-4 text-warm-cream" />}
-      <span className="pr-6 text-sm font-medium">{title}</span>
-      {sub && <span className={cn("mt-1 text-[13px] leading-relaxed", selected ? "font-medium text-warm-cream" : "text-muted-foreground")}>{sub}</span>}
-      {price !== undefined && <span className={cn("mt-1 text-xs", selected ? "text-warm-cream" : "text-warm-clay")}>{price > 0 ? `+ ${euro.format(price)}` : "Incluso"}</span>}
+      <span className="pr-6 text-base font-bold leading-snug">{title}</span>
+      {sub && <span className={cn("mt-1 text-sm leading-relaxed", selected ? "font-medium text-warm-cream" : "text-muted-foreground")}>{sub}</span>}
+      {price !== undefined && <span className={cn("mt-2 text-sm font-medium", selected ? "text-warm-cream" : "text-warm-clay")}>{price > 0 ? `+ ${euro.format(price)}` : "Incluso"}</span>}
     </button>
   );
 }
@@ -234,7 +244,7 @@ function Steps({ c, set }: { c: RomaConfig; set: (p: Partial<RomaConfig>) => voi
       <Step n={6} title="Librerie laterali" hint="Prezzi per l'altezza e la profondità scelte.">
         {(["libraryLeft", "libraryRight"] as const).map((k) => (
           <div key={k} className="mb-3">
-            <div className="mb-2 text-xs uppercase tracking-[0.12em] text-muted-foreground">{k === "libraryLeft" ? "Sinistra" : "Destra"}</div>
+            <div className="mb-2 text-sm font-semibold uppercase tracking-[0.04em] text-foreground">{k === "libraryLeft" ? "Sinistra" : "Destra"}</div>
             <div className="flex flex-wrap gap-2">
               {libraries.map((l) => <Pill key={l.id} selected={c[k] === l.id} onClick={() => set({ [k]: l.id })}>{l.label}</Pill>)}
             </div>
@@ -244,7 +254,7 @@ function Steps({ c, set }: { c: RomaConfig; set: (p: Partial<RomaConfig>) => voi
       <Step n={7} title="Armadi P 60">
         {(["wardrobeLeft", "wardrobeRight"] as const).map((k) => (
           <div key={k} className="mb-3">
-            <div className="mb-2 text-xs uppercase tracking-[0.12em] text-muted-foreground">{k === "wardrobeLeft" ? "Sinistra" : "Destra"}</div>
+            <div className="mb-2 text-sm font-semibold uppercase tracking-[0.04em] text-foreground">{k === "wardrobeLeft" ? "Sinistra" : "Destra"}</div>
             <div className="flex flex-wrap gap-2">
               {([["none", "Nessuno"], ["w50", "L 50 cm"], ["w100", "L 100 cm"]] as const).map(([id, label]) => <Pill key={id} selected={c[k] === id} onClick={() => set({ [k]: id })}>{label}</Pill>)}
             </div>
@@ -270,7 +280,7 @@ function Steps({ c, set }: { c: RomaConfig; set: (p: Partial<RomaConfig>) => voi
 function Pill({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: ReactNode }) {
   return (
     <button type="button" aria-pressed={selected} onClick={onClick}
-      className={cn("rounded-full border px-4 py-2.5 text-xs font-medium uppercase tracking-[0.06em] transition-colors",
+      className={cn("rounded-full border px-4 py-3 text-sm font-semibold uppercase tracking-[0.04em] transition-colors",
         selected ? "border-ink bg-ink text-warm-cream" : "border-border bg-background hover:border-ink")}>
       {children}
     </button>
@@ -280,7 +290,7 @@ function Pill({ selected, onClick, children }: { selected: boolean; onClick: () 
 function Swatches({ label, value, onPick }: { label: string; value: string; onPick: (v: string) => void }) {
   return (
     <div>
-      <div className="mb-2 text-xs uppercase tracking-[0.12em] text-muted-foreground">{label}</div>
+      <div className="mb-2 text-sm font-semibold uppercase tracking-[0.04em] text-foreground">{label}</div>
       <div className="flex flex-wrap gap-3">
         {finishes.map((f) => (
           <button key={f.name} type="button" title={f.name} aria-label={f.name} aria-pressed={value === f.name} onClick={() => onPick(f.name)}
@@ -298,8 +308,8 @@ function Summary({ c, total }: { c: RomaConfig; total: number }) {
   return (
     <aside id="riepilogo" className="scroll-mt-40 lg:sticky lg:top-40 lg:self-start">
       <div className="border border-border bg-background p-6 lg:flex lg:max-h-[calc(100dvh-176px)] lg:flex-col">
-        <div className="text-eyebrow text-muted-foreground">Il tuo Roma</div>
-        <dl className="mt-4 space-y-2 text-sm lg:min-h-0 lg:overflow-y-auto">
+        <div className="text-lg font-bold">Il tuo Roma</div>
+        <dl className="mt-4 space-y-3 text-base leading-relaxed lg:min-h-0 lg:overflow-y-auto">
           <div className="flex justify-between gap-4"><dt>Mobile letto Roma</dt><dd>{euro.format(ROMA_BASE_PRICE)}</dd></div>
           <div className="flex justify-between gap-4 text-muted-foreground"><dt>Finitura {c.finish}</dt><dd>Inclusa</dd></div>
           {lines.map((l) => (
@@ -307,16 +317,18 @@ function Summary({ c, total }: { c: RomaConfig; total: number }) {
           ))}
         </dl>
         <div className="mt-6 flex items-baseline justify-between border-t border-border pt-5">
-          <span className="text-xs uppercase tracking-[0.14em]">Totale</span>
+          <span className="text-sm font-semibold uppercase tracking-[0.06em]">Totale</span>
           <span className="text-3xl font-light">{euro.format(total)}</span>
         </div>
-        <p className="mt-1 text-right text-[11px] text-muted-foreground">IVA inclusa</p>
-        <div className="mt-6 flex shrink-0 flex-col gap-2">
+        <p className="mt-2 text-right text-sm text-muted-foreground">IVA inclusa</p>
+        <div className="mt-6 flex shrink-0 flex-col gap-2 [&>a]:text-sm [&>a]:tracking-normal [&>a]:whitespace-normal [&>a]:text-center">
           <CategoryCta href={`${LIVE_URL}#configuratore`} tone="dark" track="product_add_to_cart">Aggiungi al carrello</CategoryCta>
           <CategoryCta href={`${WHATSAPP_HREF}?text=${encodeURIComponent(text)}`} tone="outline">Invia questa configurazione</CategoryCta>
-          <ProductStickyContacts message={text} />
+          <div className="[&_a]:text-xs [&_a]:font-semibold">
+            <ProductStickyContacts message={text} />
+          </div>
         </div>
-        <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
+        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
           Hai dubbi sulle misure? Chiama il <a href={PHONE_HREF} className="underline underline-offset-2">{PHONE_DISPLAY}</a>: un artigiano verifica la parete con te.
         </p>
       </div>
@@ -342,8 +354,8 @@ function Details() {
         </div>
         <dl className="grid gap-x-10 md:col-span-8 md:grid-cols-2">
           {specs.map(([k, v]) => (
-            <div key={k} className="flex justify-between gap-6 border-b border-border py-4 text-sm">
-              <dt className="text-muted-foreground">{k}</dt><dd className="text-right">{v}</dd>
+            <div key={k} className="flex justify-between gap-6 border-b border-border py-4 text-base leading-relaxed">
+              <dt className="font-semibold">{k}</dt><dd className="text-right">{v}</dd>
             </div>
           ))}
         </dl>
