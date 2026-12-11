@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight, FileImage, MapPin, Phone, Ruler } from "lucide-react";
 import {
@@ -20,9 +20,14 @@ import {
   WhatsAppMark,
 } from "@/components/category-shell";
 import { WallBedHero } from "@/components/wall-bed-hero";
-import { WallBedCatalog } from "@/components/wall-bed-catalog";
+import { BED_SELECTION, WallBedCatalog } from "@/components/wall-bed-catalog";
 import { Button } from "@/components/ui/button";
-import { selectWallBedSubcategory } from "@/data/site-categories";
+import {
+  selectWallBedSubcategory,
+  wallBedCategoryUrl,
+  wallBedSubcategories,
+  wallBedSubcategoryImages,
+} from "@/data/site-categories";
 import { librarySelection, librarySelections } from "@/data/wall-bed-library";
 import showroomImage from "@/assets/showroom-arredo-salvaspazio-600mq-corsico-milano.webp.asset.json";
 import daySofa from "@/assets/letto_a_scomparsa_con_divano.jpeg.asset.json";
@@ -191,6 +196,7 @@ function WallBedsPage() {
         <DayUse />
         <ProjectForm />
         <WallBedCatalog additionalSelections={librarySelections} />
+        <SubcategoryLinks />
         <Measurements />
         <Showroom />
         <Faq />
@@ -289,6 +295,85 @@ function DayUse() {
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-warm-cream/40 md:h-12 md:w-12"><ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" /></span>
           </Button>
         </div>
+      </div>
+    </section>
+  );
+}
+
+// Subcategories that already have a dedicated page on this site; the others open the store page.
+const LOCAL_SUBCATEGORY_PAGES = new Set(["letto-a-scomparsa-verticale"]);
+
+function SubcategoryLinks() {
+  const cardClass =
+    "group flex h-full flex-col overflow-hidden border-2 border-ink/15 bg-background transition-colors hover:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-clay";
+  return (
+    <section
+      id="sottocategorie"
+      aria-labelledby="sottocategorie-title"
+      className="scroll-mt-36 border-t border-border px-6 py-16 md:scroll-mt-40 md:px-16 md:py-24"
+    >
+      <div className="mx-auto max-w-[1600px]">
+        <div className="text-eyebrow text-warm-clay">
+          Sottocategorie · {BED_SELECTION.length} pagine dedicate
+        </div>
+        <h2
+          id="sottocategorie-title"
+          className="mt-3 font-display text-4xl font-light leading-tight md:text-6xl"
+        >
+          Vai alla pagina di ogni tipologia.
+        </h2>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+          Ogni tipologia ha la sua pagina, con tutti i modelli di quella famiglia.
+        </p>
+        <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
+          {BED_SELECTION.map(([slug, name]) => {
+            const count = wallBedSubcategories.find((s) => s.slug === slug)?.count;
+            const image = wallBedSubcategoryImages[slug];
+            const body = (
+              <>
+                <span className="block aspect-[4/3] overflow-hidden bg-secondary">
+                  {image && (
+                    <img
+                      src={image}
+                      alt=""
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 motion-reduce:transition-none group-hover:scale-[1.04]"
+                    />
+                  )}
+                </span>
+                <span className="flex flex-1 items-start justify-between gap-3 p-4 md:p-5">
+                  <span className="min-w-0">
+                    <span className="block text-base font-bold leading-snug md:text-lg">
+                      {name}
+                    </span>
+                    {count != null && (
+                      <span className="mt-1 block text-sm text-muted-foreground">
+                        {count} modelli
+                      </span>
+                    )}
+                  </span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="mt-1 h-5 w-5 shrink-0 text-warm-clay transition-transform group-hover:translate-x-1"
+                  />
+                </span>
+              </>
+            );
+            return (
+              <li key={slug} className="min-w-0">
+                {LOCAL_SUBCATEGORY_PAGES.has(slug) ? (
+                  <Link to="/milano/letti-a-scomparsa/letto-a-scomparsa-verticale" className={cardClass}>
+                    {body}
+                  </Link>
+                ) : (
+                  <a href={wallBedCategoryUrl(slug)} className={cardClass}>
+                    {body}
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

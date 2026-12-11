@@ -12,7 +12,7 @@ const PER_PAGE = 20;
 const ALL_SLUG = "tutti";
 const NO_ADDITIONAL_SELECTIONS: WallBedSubcategory[] = [];
 // Selection shown in the catalog, in the order of the live site's "Letti a scomparsa" menu.
-const BED_SELECTION: [string, string][] = [
+export const BED_SELECTION: [string, string][] = [
   ["letto-a-scomparsa-verticale", "Letto a scomparsa verticale"],
   ["letto-a-scomparsa-orizzontale", "Letto a scomparsa orizzontale"],
   ["letti-a-scomparsa-con-divano", "Letti a scomparsa con divano"],
@@ -35,6 +35,12 @@ type CatalogProps = {
   allName?: string;
   title?: string;
   tabsLabel?: string;
+  /** Single-family pages hide the family tabs and show one list only. */
+  showTabs?: boolean;
+  eyebrow?: string;
+  intro?: string;
+  quoteHref?: string;
+  projectHref?: string;
 };
 
 const euro = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -48,6 +54,11 @@ export function WallBedCatalog({
   allName = "Tutti i letti a scomparsa",
   title = "Scegli il tuo letto a scomparsa.",
   tabsLabel = "Sottocategorie dei letti a scomparsa",
+  showTabs = true,
+  eyebrow,
+  intro = "Seleziona una famiglia: i modelli cambiano subito. Prezzi indicativi, ogni composizione viene adattata alla tua parete.",
+  quoteHref = "?dettagli=misure#progetto",
+  projectHref = "#progetto",
 }: CatalogProps = {}) {
   const { tabs, selected } = useMemo(() => {
     const all = Array.from(
@@ -126,18 +137,17 @@ export function WallBedCatalog({
       <div className="mx-auto max-w-[1600px]">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <div className="text-eyebrow text-warm-clay">Catalogo · {selected.length} famiglie</div>
+            <div className="text-eyebrow text-warm-clay">{eyebrow ?? `Catalogo · ${selected.length} famiglie`}</div>
             <h2 className="mt-3 font-display text-4xl font-light leading-tight md:text-6xl">
               {title}
             </h2>
           </div>
           <p className="max-w-md text-sm font-light leading-relaxed text-muted-foreground">
-            Seleziona una famiglia: i modelli cambiano subito. Prezzi indicativi, ogni composizione
-            viene adattata alla tua parete.
+            {intro}
           </p>
         </div>
 
-        <div
+        {showTabs && <div
           role="tablist"
           aria-label={tabsLabel}
           className="-mx-6 mt-10 flex gap-2 overflow-x-auto px-6 pb-2 md:mx-0 md:flex-wrap md:px-0"
@@ -162,14 +172,14 @@ export function WallBedCatalog({
               </span>
             </button>
           ))}
-        </div>
+        </div>}
 
         <div className="mt-8 flex items-baseline justify-between gap-4 border-b border-border pb-4 text-xs text-muted-foreground">
           <span>
             <strong className="font-medium text-ink">{current.name}</strong> · {total} modelli
             {pages > 1 && ` · pagina ${page} di ${pages}`}
           </span>
-          {current.slug !== ALL_SLUG && !additionalSelections.some((s) => s.slug === current.slug) && <a href={categoryUrl(current.slug)} className="shrink-0 underline underline-offset-4 hover:text-ink">
+          {showTabs && current.slug !== ALL_SLUG && !additionalSelections.some((s) => s.slug === current.slug) && <a href={categoryUrl(current.slug)} className="shrink-0 underline underline-offset-4 hover:text-ink">
             Pagina della categoria
           </a>}
         </div>
@@ -204,7 +214,7 @@ export function WallBedCatalog({
                 <div className="mt-1.5 text-xs">
                   <span className="block text-muted-foreground">Solo su misura</span>
                   <a
-                    href="?dettagli=misure#progetto"
+                    href={quoteHref}
                     className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-warm-cream transition-colors hover:bg-warm-clay"
                   >
                     Chiedi la quotazione <ArrowRight className="h-3 w-3" />
@@ -235,7 +245,7 @@ export function WallBedCatalog({
             ) : (
               <p className="text-sm text-muted-foreground">
                 Hai visto tutti i {total} modelli.
-                <a href="#progetto" className="ml-2 font-medium text-ink underline underline-offset-4 hover:text-warm-clay">
+                <a href={projectHref} className="ml-2 font-medium text-ink underline underline-offset-4 hover:text-warm-clay">
                   Richiedi il progetto
                 </a>
               </p>
@@ -302,7 +312,7 @@ export function WallBedCatalog({
 
 // Compact page list: always the first and the last, plus the neighbours of the current page.
 export function pageList(page: number, pages: number): (number | "gap")[] {
-  if (pages <= 7) return Array.from({ length: pages }, (_, i) => i + 1);
+  if (pages <= 4) return Array.from({ length: pages }, (_, i) => i + 1);
   const out: (number | "gap")[] = [1];
   const from = Math.max(2, page - 1);
   const to = Math.min(pages - 1, page + 1);

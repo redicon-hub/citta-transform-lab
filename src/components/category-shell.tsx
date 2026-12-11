@@ -515,7 +515,8 @@ export function CategoryMobileBar() {
   );
 }
 
-export function CategoryFooter() {
+/** `base` is the parent category path when the footer sits on a page without those sections. */
+export function CategoryFooter({ base = "" }: { base?: string } = {}) {
   return (
     <footer className="bg-ink text-warm-cream/70">
       <div className="mx-auto max-w-[1600px] px-6 pb-10 pt-16 md:px-16 md:pt-24">
@@ -533,22 +534,22 @@ export function CategoryFooter() {
             <div className="text-eyebrow text-warm-cream/40">Letti a scomparsa</div>
             <ul className="mt-5 space-y-3 text-sm font-light">
               <li>
-                <a href="#configurazioni" className="hover:text-warm-clay">
+                <a href={`${base}#configurazioni`} className="hover:text-warm-clay">
                   Come vuoi usare la stanza
                 </a>
               </li>
               <li>
-                <a href="#misure" className="hover:text-warm-clay">
+                <a href={`${base}#misure`} className="hover:text-warm-clay">
                   Misure e ingombri
                 </a>
               </li>
               <li>
-                <a href="#modelli" className="hover:text-warm-clay">
+                <a href={`${base}#modelli`} className="hover:text-warm-clay">
                   Modelli e prezzi
                 </a>
               </li>
               <li>
-                <a href="#faq" className="hover:text-warm-clay">
+                <a href={`${base}#faq`} className="hover:text-warm-clay">
                   Domande frequenti
                 </a>
               </li>

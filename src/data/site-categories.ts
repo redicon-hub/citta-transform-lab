@@ -20,6 +20,25 @@ export const wallBedSubcategories = subcategories as WallBedSubcategory[];
 
 export const wallBedCategoryUrl = (slug: string) => `${SITE}/milano/letti-a-scomparsa/${slug}/`;
 
+/** Path of the parent category page on this site. */
+export const WALL_BED_PATH = "/milano/letti-a-scomparsa/";
+
+/** Cover photo of each subcategory, as published on the store's category pages. */
+const UP = `${SITE}/wp-content/uploads`;
+export const wallBedSubcategoryImages: Record<string, string> = {
+  "letto-a-scomparsa-verticale": `${UP}/2024/10/letto-a-scomparsa-verticale.jpg`,
+  "letto-a-scomparsa-orizzontale": `${UP}/2024/10/letto-a-scomparsa-orizzontale.jpg`,
+  "letti-a-scomparsa-con-divano": `${UP}/2024/09/letti-a-scomparsa-con-divano.jpg`,
+  "letti-a-scomparsa-con-scrivania": `${UP}/2024/09/letti-a-scomparsa-con-scrivania.jpg`,
+  "letti-a-scomparsa-con-tavolo": `${UP}/2024/09/letti-a-scomparsa-con-tavolo.jpeg`,
+  "letto-con-tv-a-scomparsa": `${UP}/2024/10/Letto-con-TV-a-Scomparsa-salvaspazio-trasformabile-con-mobile-soggiorno-moderno-su-misura-armadio-e-mensole-con-libreria.jpg`,
+  castello: `${UP}/2017/04/Letto-a-Castello-a-Scomparsa-Polar-Doppio-Singolo-orizzontale-con-scrivania-foto-laterale-con-letto-aperto-sopra-e-letto-aperto-sotto-jpg-e1584205938702.jpg`,
+  "letti-a-scomparsa-elettrici-motorizzati": `${UP}/2020/11/letti-a-scomparsa-elettrici-con-motore-componibli-con-divano-librerie-armadi-a-progetto.jpg`,
+  "letto-a-scomparsa-girevole": `${UP}/2021/10/letti-a-scomparsa-girevoli-matrimoniali-e-singoli-su-misura-personalizzabile-con-materasso-libreria.jpg`,
+  "letti-per-bambini-a-scomparsa": `${UP}/2021/02/letti-a-scomparsa-per-bambini-su-misura-personalizzabili-componibili-foto-singolo-aperto-con-materasso-comodo-alto-e1612871048221.jpg`,
+  "prezzi-economici": `${UP}/2017/04/composizione-con-armadi-e-librerie-letto-a-scomparsa-abacus-ante-verticali-finitura-rovere-moro-e-sahara-foto-letto-in-apertura-secondo-step-scaled.jpg`,
+};
+
 /** Event used by menu and hero to pick a subcategory in the on-page catalog. */
 export const SELECT_SUBCATEGORY_EVENT = "wallbed:select-subcategory";
 export function selectWallBedSubcategory(slug: string) {

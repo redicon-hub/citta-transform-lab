@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MilanoDivaniLettoIndexRouteImport } from './routes/milano/divani-letto/index'
 import { Route as MilanoLettiAScomparsaIndexRouteImport } from './routes/milano/letti-a-scomparsa/index'
+import { Route as MilanoLettiAScomparsaLettoAScomparsaVerticaleRouteImport } from './routes/milano/letti-a-scomparsa/letto-a-scomparsa-verticale'
 import { Route as ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRouteImport } from './routes/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
 import { Route as ShopDivaniLettoDivaniLettoConMaterassoAltoDivanoLettoConMaterassoAltoModelloEllingtonTopMemoryH21CmRouteImport } from './routes/shop/divani-letto/divani-letto-con-materasso-alto/divano-letto-con-materasso-alto-modello-ellington-top-memory-h-21-cm'
 
@@ -31,6 +32,12 @@ const MilanoLettiAScomparsaIndexRoute =
     path: '/milano/letti-a-scomparsa/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const MilanoLettiAScomparsaLettoAScomparsaVerticaleRoute =
+  MilanoLettiAScomparsaLettoAScomparsaVerticaleRouteImport.update({
+    id: '/milano/letti-a-scomparsa/letto-a-scomparsa-verticale',
+    path: '/milano/letti-a-scomparsa/letto-a-scomparsa-verticale',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute =
   ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRouteImport.update({
     id: '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura',
@@ -48,6 +55,7 @@ const ShopDivaniLettoDivaniLettoConMaterassoAltoDivanoLettoConMaterassoAltoModel
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/milano/letti-a-scomparsa/letto-a-scomparsa-verticale': typeof MilanoLettiAScomparsaLettoAScomparsaVerticaleRoute
   '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura': typeof ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute
   '/milano/divani-letto/': typeof MilanoDivaniLettoIndexRoute
   '/milano/letti-a-scomparsa/': typeof MilanoLettiAScomparsaIndexRoute
@@ -55,6 +63,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/milano/letti-a-scomparsa/letto-a-scomparsa-verticale': typeof MilanoLettiAScomparsaLettoAScomparsaVerticaleRoute
   '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura': typeof ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute
   '/milano/divani-letto': typeof MilanoDivaniLettoIndexRoute
   '/milano/letti-a-scomparsa': typeof MilanoLettiAScomparsaIndexRoute
@@ -63,6 +72,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/milano/letti-a-scomparsa/letto-a-scomparsa-verticale': typeof MilanoLettiAScomparsaLettoAScomparsaVerticaleRoute
   '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura': typeof ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute
   '/milano/divani-letto/': typeof MilanoDivaniLettoIndexRoute
   '/milano/letti-a-scomparsa/': typeof MilanoLettiAScomparsaIndexRoute
@@ -72,6 +82,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/milano/letti-a-scomparsa/letto-a-scomparsa-verticale'
     | '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
     | '/milano/divani-letto/'
     | '/milano/letti-a-scomparsa/'
@@ -79,6 +90,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/milano/letti-a-scomparsa/letto-a-scomparsa-verticale'
     | '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
     | '/milano/divani-letto'
     | '/milano/letti-a-scomparsa'
@@ -86,6 +98,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/milano/letti-a-scomparsa/letto-a-scomparsa-verticale'
     | '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
     | '/milano/divani-letto/'
     | '/milano/letti-a-scomparsa/'
@@ -94,6 +107,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MilanoLettiAScomparsaLettoAScomparsaVerticaleRoute: typeof MilanoLettiAScomparsaLettoAScomparsaVerticaleRoute
   ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute: typeof ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute
   MilanoDivaniLettoIndexRoute: typeof MilanoDivaniLettoIndexRoute
   MilanoLettiAScomparsaIndexRoute: typeof MilanoLettiAScomparsaIndexRoute
@@ -123,6 +137,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MilanoLettiAScomparsaIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/milano/letti-a-scomparsa/letto-a-scomparsa-verticale': {
+      id: '/milano/letti-a-scomparsa/letto-a-scomparsa-verticale'
+      path: '/milano/letti-a-scomparsa/letto-a-scomparsa-verticale'
+      fullPath: '/milano/letti-a-scomparsa/letto-a-scomparsa-verticale'
+      preLoaderRoute: typeof MilanoLettiAScomparsaLettoAScomparsaVerticaleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura': {
       id: '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
       path: '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
@@ -142,6 +163,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MilanoLettiAScomparsaLettoAScomparsaVerticaleRoute:
+    MilanoLettiAScomparsaLettoAScomparsaVerticaleRoute,
   ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute:
     ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute,
   MilanoDivaniLettoIndexRoute: MilanoDivaniLettoIndexRoute,
