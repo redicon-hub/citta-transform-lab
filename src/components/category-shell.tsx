@@ -17,6 +17,7 @@ import {
   megaMenuGroups,
   selectWallBedSubcategory,
   WALL_BED_PATH,
+  type MegaMenuEntry,
 } from "@/data/site-categories";
 
 export const PHONE_DISPLAY = "02 3993 0866";
@@ -81,6 +82,7 @@ type MobileMenuGroup = {
   featured: boolean;
   parent: [string, string];
   items: [string, string][];
+  entries: MegaMenuEntry[];
 };
 
 export function CategoryHeader({
@@ -138,6 +140,7 @@ export function CategoryHeader({
       group.id === "letti" ? allBedsHref : group.href,
     ],
     items: group.items,
+    entries: group.entries ?? [],
   }));
   const activeGroup = megaMenuGroups.find((group) => group.id === activeMegaGroup) ?? megaMenuGroups[0]!;
 
@@ -327,7 +330,37 @@ export function CategoryHeader({
                       </a>
                     </div>
 
-                    {activeGroup.items.length > 0 && (
+                    {activeGroup.entries ? (
+                      <div className="mt-6 grid content-start gap-x-8 gap-y-7 md:grid-cols-2 xl:grid-cols-3">
+                        {activeGroup.entries.map((entry) => (
+                          <section key={entry.href} className="min-w-0">
+                            <a
+                              href={entry.href}
+                              onClick={() => setMegaOpen(false)}
+                              className="group flex min-h-12 items-center justify-between gap-4 border-b border-ink/30 py-3 text-base font-bold leading-snug text-ink transition-colors hover:text-warm-clay"
+                            >
+                              <span>{entry.title}</span>
+                              <ArrowRight className="h-4 w-4 shrink-0 text-warm-clay transition-transform group-hover:translate-x-1" />
+                            </a>
+                            {entry.items && (
+                              <ul className="ml-3 border-l border-border pl-4">
+                                {entry.items.map(([label, href]) => (
+                                  <li key={href}>
+                                    <a
+                                      href={href}
+                                      onClick={() => setMegaOpen(false)}
+                                      className="flex min-h-11 items-center py-2 text-[15px] font-medium leading-snug text-ink transition-colors hover:text-warm-clay"
+                                    >
+                                      {label}
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </section>
+                        ))}
+                      </div>
+                    ) : activeGroup.items.length > 0 ? (
                       <ul
                         className={cn(
                           "mt-6 grid gap-x-8",
@@ -357,7 +390,7 @@ export function CategoryHeader({
                           </li>
                         ))}
                       </ul>
-                    )}
+                    ) : null}
                   </div>
                 </div>
               </div>
@@ -444,23 +477,51 @@ export function CategoryHeader({
                         </a>
                       </li>
                     )}
-                    {group.items.map(([label, target]) => (
-                      <li key={target}>
-                        <a
-                          href={group.id === "letti" ? subHref(target) : target}
-                          onClick={(e) => {
-                            if (group.id === "letti" && onWallBedPage) {
-                              e.preventDefault();
-                              pickSub(target);
-                            } else closeMenu();
-                          }}
-                          className="flex min-h-11 items-center justify-between gap-4 py-1 text-base font-normal text-ink hover:text-warm-clay"
-                        >
-                          {label}
-                          <ArrowRight className="h-3.5 w-3.5 text-warm-clay" />
-                        </a>
-                      </li>
-                    ))}
+                    {group.entries.length > 0
+                      ? group.entries.map((entry) => (
+                          <li key={entry.href}>
+                            <a
+                              href={entry.href}
+                              onClick={closeMenu}
+                              className="flex min-h-11 items-center justify-between gap-4 py-1 text-base font-semibold text-ink hover:text-warm-clay"
+                            >
+                              {entry.title}
+                              <ArrowRight className="h-3.5 w-3.5 shrink-0 text-warm-clay" />
+                            </a>
+                            {entry.items && (
+                              <ul className="mb-3 ml-3 border-l border-border pl-4">
+                                {entry.items.map(([label, href]) => (
+                                  <li key={href}>
+                                    <a
+                                      href={href}
+                                      onClick={closeMenu}
+                                      className="flex min-h-10 items-center py-1.5 text-base font-normal text-ink hover:text-warm-clay"
+                                    >
+                                      {label}
+                                    </a>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </li>
+                        ))
+                      : group.items.map(([label, target]) => (
+                          <li key={target}>
+                            <a
+                              href={group.id === "letti" ? subHref(target) : target}
+                              onClick={(e) => {
+                                if (group.id === "letti" && onWallBedPage) {
+                                  e.preventDefault();
+                                  pickSub(target);
+                                } else closeMenu();
+                              }}
+                              className="flex min-h-11 items-center justify-between gap-4 py-1 text-base font-normal text-ink hover:text-warm-clay"
+                            >
+                              {label}
+                              <ArrowRight className="h-3.5 w-3.5 text-warm-clay" />
+                            </a>
+                          </li>
+                        ))}
                   </ul>
                 )}
               </div>

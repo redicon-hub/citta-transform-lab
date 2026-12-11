@@ -46,12 +46,20 @@ export function selectWallBedSubcategory(slug: string) {
   document.getElementById("modelli")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+export type MegaMenuEntry = {
+  title: string;
+  href: string;
+  items?: [string, string][];
+};
+
 export type MegaMenuGroup = {
   id: string;
   title: string;
   href: string;
   /** Wall-bed entries use slugs so the parent-page catalog can react in place. */
   items: [string, string][];
+  /** Nested categories, where the live store has a third navigation level. */
+  entries?: MegaMenuEntry[];
   featured?: boolean;
 };
 
@@ -105,6 +113,16 @@ export const megaMenuGroups: MegaMenuGroup[] = [
       ["Tavolo da pranzo", `${SITE}/milano/tavolo-da-pranzo/`],
       ["Tavolo da pranzo fisso", `${SITE}/milano/tavolo-da-pranzo-fisso/`],
       ["Tavolo da pranzo allungabile", `${SITE}/milano/tavoli-trasformabili/tavolo-trasformabile-tavolo-allungabile/`],
+    ],
+  },
+  {
+    id: "bagni-lavanderie",
+    title: "Bagni e lavanderie",
+    href: `${SITE}/milano/bagni-e-lavanderie/`,
+    featured: true,
+    items: [
+      ["Bagno", `${SITE}/milano/altro/bagni-su-misura/`],
+      ["Lavanderia", `${SITE}/milano/altro/bagni-su-misura/mobile-per-lavatrice/`],
     ],
   },
   {
@@ -181,35 +199,50 @@ export const megaMenuGroups: MegaMenuGroup[] = [
     id: "zona-notte",
     title: "Zona notte",
     href: `${SITE}/milano/zona-notte/`,
-    items: [
-      ["Camere", `${SITE}/milano/zona-notte/camere/`],
-      ["Gruppo letto", `${SITE}/milano/gruppo-letto/`],
-      ["Comò e comodini", `${SITE}/milano/como-e-comodini/`],
-      ["Cassettiere e settimini", `${SITE}/milano/cassettiere-e-settimini/`],
-      ["Panca fondo letto", `${SITE}/milano/zona-notte/panca-fondo-letto/`],
-      ["Camerette", `${SITE}/milano/zona-notte/camerette/`],
-      ["Armadi su misura", `${SITE}/milano/zona-notte/armadi-su-misura/`],
-      ["Armadio anta battente", `${SITE}/milano/zona-notte/armadi-su-misura/armadio-anta-battente/`],
-      ["Armadio anta scorrevole", `${SITE}/milano/zona-notte/armadi-su-misura/armadio-anta-scorrevole/`],
-      ["Cabina armadio su misura", `${SITE}/milano/zona-notte/armadi-su-misura/cabina-armadio-su-misura/`],
-      ["Letti", `${SITE}/milano/zona-notte/letti/`],
-      ["Letti imbottiti", `${SITE}/milano/zona-notte/letti-imbottiti/`],
-      ["Letti in ferro battuto", `${SITE}/milano/zona-notte/letti-in-ferro-battuto/`],
-      ["Letti in legno", `${SITE}/milano/zona-notte/letti-in-legno/`],
-      ["Materassi e cuscini", `${SITE}/milano/zona-notte/materassi-e-cuscini/`],
-      ["Materasso", `${SITE}/milano/materasso/`],
-      ["Reti ortopediche", `${SITE}/milano/zona-notte/reti-ortopediche/`],
-      ["Rete ortopedica fissa", `${SITE}/milano/rete-ortopedica-fissa/`],
-      ["Rete ortopedica con movimento", `${SITE}/milano/rete-ortopedica-con-movimento/`],
-    ],
-  },
-  {
-    id: "bagni-lavanderie",
-    title: "Bagni e lavanderie",
-    href: `${SITE}/milano/bagni-e-lavanderie/`,
-    items: [
-      ["Bagno", `${SITE}/milano/altro/bagni-su-misura/`],
-      ["Lavanderia", `${SITE}/milano/altro/bagni-su-misura/mobile-per-lavatrice/`],
+    items: [],
+    entries: [
+      { title: "Camere", href: `${SITE}/milano/zona-notte/camere/` },
+      {
+        title: "Gruppo letto",
+        href: `${SITE}/milano/gruppo-letto/`,
+        items: [
+          ["Comò e comodini", `${SITE}/milano/como-e-comodini/`],
+          ["Cassettiere e settimini", `${SITE}/milano/cassettiere-e-settimini/`],
+        ],
+      },
+      { title: "Panca fondo letto", href: `${SITE}/milano/zona-notte/panca-fondo-letto/` },
+      { title: "Camerette", href: `${SITE}/milano/zona-notte/camerette/` },
+      {
+        title: "Armadi su misura a Milano",
+        href: `${SITE}/milano/zona-notte/armadi-su-misura/`,
+        items: [
+          ["Armadio anta battente", `${SITE}/milano/zona-notte/armadi-su-misura/armadio-anta-battente/`],
+          ["Armadio anta scorrevole", `${SITE}/milano/zona-notte/armadi-su-misura/armadio-anta-scorrevole/`],
+          ["Cabina armadio su misura", `${SITE}/milano/zona-notte/armadi-su-misura/cabina-armadio-su-misura/`],
+        ],
+      },
+      {
+        title: "Letti",
+        href: `${SITE}/milano/zona-notte/letti/`,
+        items: [
+          ["Letti imbottiti", `${SITE}/milano/zona-notte/letti-imbottiti/`],
+          ["Letti in ferro battuto", `${SITE}/milano/zona-notte/letti-in-ferro-battuto/`],
+          ["Letti in legno", `${SITE}/milano/zona-notte/letti-in-legno/`],
+        ],
+      },
+      {
+        title: "Materassi e cuscini",
+        href: `${SITE}/milano/zona-notte/materassi-e-cuscini/`,
+        items: [["Materasso", `${SITE}/milano/materasso/`]],
+      },
+      {
+        title: "Reti ortopediche",
+        href: `${SITE}/milano/zona-notte/reti-ortopediche/`,
+        items: [
+          ["Rete ortopedica fissa", `${SITE}/milano/rete-ortopedica-fissa/`],
+          ["Rete ortopedica con movimento", `${SITE}/milano/rete-ortopedica-con-movimento/`],
+        ],
+      },
     ],
   },
   {
