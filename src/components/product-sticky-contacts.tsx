@@ -18,9 +18,9 @@ export function ProductStickyContacts({ message }: { message: string }) {
         </a>
       </Button>
       <Button asChild className="col-span-2 h-12 gap-2 rounded-sm bg-ink px-3 text-base font-bold tracking-normal text-warm-cream hover:bg-ink/90 [&_svg]:size-6">
-        <a href="#progetto" title="Contattaci">
+        <a href="#progetto" title="Richiedi consulenza">
           <Mail aria-hidden="true" />
-          Contattaci
+          RICHIEDI CONSULENZA
         </a>
       </Button>
     </nav>
