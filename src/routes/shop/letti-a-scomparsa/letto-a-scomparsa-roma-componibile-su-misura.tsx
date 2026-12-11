@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Check, ShoppingCart, Star } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, ShoppingCart, Star } from "lucide-react";
 import {
   CategoryCta,
   CategoryFooter,
@@ -125,6 +125,24 @@ function Intro({ total }: { total: number }) {
           <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
             {img && <img src={img.src} alt={img.alt} className="h-full w-full object-cover" fetchPriority="high" />}
             <span className="absolute left-4 top-4 bg-warm-clay px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.06em] text-white">In offerta</span>
+            <button
+              type="button"
+              onClick={() => setActive((active - 1 + gallery.length) % gallery.length)}
+              aria-label="Foto precedente"
+              title="Foto precedente"
+              className="absolute left-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-warm-cream/60 bg-ink/75 text-warm-cream shadow-md backdrop-blur transition-colors hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-clay focus-visible:ring-offset-2"
+            >
+              <ChevronLeft className="h-7 w-7" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setActive((active + 1) % gallery.length)}
+              aria-label="Foto successiva"
+              title="Foto successiva"
+              className="absolute right-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-warm-cream/60 bg-ink/75 text-warm-cream shadow-md backdrop-blur transition-colors hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-clay focus-visible:ring-offset-2"
+            >
+              <ChevronRight className="h-7 w-7" aria-hidden="true" />
+            </button>
           </div>
           <div className="mt-3 grid grid-cols-6 gap-2">
             {gallery.map((g, i) => (

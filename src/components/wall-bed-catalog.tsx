@@ -217,7 +217,7 @@ export function WallBedCatalog({
                     href={quoteHref}
                     className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-warm-cream transition-colors hover:bg-warm-clay"
                   >
-                    Chiedi la quotazione <ArrowRight className="h-3 w-3" />
+                    Richiedi un preventivo <ArrowRight className="h-3 w-3" />
                   </a>
                 </div>
               )}

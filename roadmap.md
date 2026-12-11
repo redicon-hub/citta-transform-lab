@@ -1,4 +1,6 @@
 # Current product-page revision
+- [x] Rename the no-price catalog action to "Richiedi un preventivo".
+- [x] Add previous/next arrows to the Roma and Ellington main product galleries.
 - [x] Add shared conditions and guarantees boxes to the Roma and Ellington product pages.
 - [x] Add the current Google reviews strip to both product pages.
 - [x] Add purchase, expert, phone and WhatsApp actions below each price, plus a bottom inquiry form.
