@@ -178,11 +178,11 @@ function Choice({ selected, disabled, onClick, title, sub, price }: { selected: 
   return (
     <button type="button" aria-pressed={selected} disabled={disabled} onClick={onClick}
       className={cn("relative flex min-h-16 flex-col items-start justify-center border bg-background px-4 py-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-35",
-        selected ? "border-ink ring-1 ring-ink" : "border-border hover:border-ink/50")}>
-      {selected && <Check className="absolute right-3 top-3 h-4 w-4 text-warm-clay" />}
+        selected ? "border-ink bg-ink text-warm-cream ring-1 ring-ink" : "border-border hover:border-ink/50")}>
+      {selected && <Check className="absolute right-3 top-3 h-4 w-4 text-warm-cream" />}
       <span className="pr-6 text-sm font-medium">{title}</span>
-      {sub && <span className="mt-0.5 text-xs text-muted-foreground">{sub}</span>}
-      {price !== undefined && <span className="mt-1 text-xs text-warm-clay">{price > 0 ? `+ ${euro.format(price)}` : "Incluso"}</span>}
+      {sub && <span className={cn("mt-0.5 text-xs", selected ? "text-warm-cream/70" : "text-muted-foreground")}>{sub}</span>}
+      {price !== undefined && <span className={cn("mt-1 text-xs", selected ? "text-warm-cream" : "text-warm-clay")}>{price > 0 ? `+ ${euro.format(price)}` : "Incluso"}</span>}
     </button>
   );
 }
