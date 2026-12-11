@@ -1,3 +1,9 @@
+# Megamenu revision
+- [x] Read the current category hierarchy from the live Artigiani in Città menu.
+- [x] Rebuild the shared custom-page megamenu with every live category and subcategory.
+- [x] Highlight Letti a scomparsa, Divani letto and Tavoli e consolle, with direct parent-category links.
+- [x] Verify desktop and mobile navigation, including local wall-bed and sofa-bed routes.
+
 # Current product-page revision
 - [x] Rename the no-price catalog action to "Richiedi un preventivo".
 - [x] Add previous/next arrows to the Roma and Ellington main product galleries.

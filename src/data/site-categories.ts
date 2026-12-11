@@ -46,52 +46,176 @@ export function selectWallBedSubcategory(slug: string) {
   document.getElementById("modelli")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-export const megaMenuGroups: { title: string; href: string; items: [string, string][] }[] = [
+export type MegaMenuGroup = {
+  id: string;
+  title: string;
+  href: string;
+  /** Wall-bed entries use slugs so the parent-page catalog can react in place. */
+  items: [string, string][];
+  featured?: boolean;
+};
+
+const wallBedMenuItems: [string, string][] = [
+  ["Letto a scomparsa verticale", "letto-a-scomparsa-verticale"],
+  ["Letto a scomparsa orizzontale", "letto-a-scomparsa-orizzontale"],
+  ["Letti a scomparsa con divano", "letti-a-scomparsa-con-divano"],
+  ["Letti a scomparsa con scrivania", "letti-a-scomparsa-con-scrivania"],
+  ["Letti a scomparsa con tavolo", "letti-a-scomparsa-con-tavolo"],
+  ["Letto con tv a scomparsa", "letto-con-tv-a-scomparsa"],
+  ["Letti a scomparsa a castello", "castello"],
+  ["Letto a scomparsa motorizzato", "letti-a-scomparsa-elettrici-motorizzati"],
+  ["Letto a scomparsa girevole", "letto-a-scomparsa-girevole"],
+  ["Letti per bambini a scomparsa", "letti-per-bambini-a-scomparsa"],
+  ["Letti a scomparsa prezzi economici", "prezzi-economici"],
+];
+
+/** Category hierarchy read from the live store menu; local pages keep their new URLs. */
+export const megaMenuGroups: MegaMenuGroup[] = [
   {
+    id: "letti",
+    title: "Letti a scomparsa",
+    href: WALL_BED_PATH,
+    featured: true,
+    items: wallBedMenuItems,
+  },
+  {
+    id: "divani-letto",
     title: "Divani letto",
     href: "/milano/divani-letto/",
+    featured: true,
     items: [
-      ["Divani letto con materasso alto", `${SITE}/milano/divani-letto/divani-letto-con-materasso-alto/`],
-      ["Divani letto comodissimi", `${SITE}/milano/divani-letto/divani-letto-comodissimi/`],
+      ["Con materasso alto 17–25 cm", `${SITE}/milano/divani-letto/divani-letto-con-materasso-alto/`],
+      ["Con materasso alto 6–16 cm", `${SITE}/milano/divano-letto-con-materasso-alto-16-cm/`],
+      ["Con meccanismo relax insieme", `${SITE}/milano/divani-letto/divani-letto-meccanismo-relax/`],
+      ["Con meccanismo elettrico", `${SITE}/milano/divani-letto/divani-letto-elettrico/`],
       ["Con secondo letto estraibile", `${SITE}/milano/divani-letto/divani-letto-con-letto-estraibile/`],
-      ["Divani letto a castello", `${SITE}/milano/divani-letto/divani-letto-a-castello/`],
-      ["Divani letto gemellari", `${SITE}/milano/divani-letto/divani-letto-gemellare/`],
-      ["Divani letto elettrici", `${SITE}/milano/divani-letto/divani-letto-elettrico/`],
-      ["Divani relax", `${SITE}/milano/divani-letto/divani-relax/`],
-      ["Divani componibili", `${SITE}/milano/divani-letto/divani-componibili/`],
+      ["Con sollevamento a castello", `${SITE}/milano/divani-letto/divani-letto-a-castello/`],
+      ["Con doppio singolo gemellare", `${SITE}/milano/divani-letto/divani-letto-gemellare/`],
     ],
   },
   {
+    id: "tavoli-consolle",
+    title: "Tavoli e consolle",
+    href: `${SITE}/milano/tavoli-trasformabili/`,
+    featured: true,
+    items: [
+      ["Consolle", `${SITE}/milano/tavoli-trasformabili/tavolo-trasformabile-consolle-allungabile/`],
+      ["Tavolino da salotto", `${SITE}/milano/tavoli-trasformabili/tavolo-trasformabile-tavolino-da-salotto/`],
+      ["Tavolo saliscendi", `${SITE}/milano/tavolo-saliscendi/`],
+      ["Tavolo da pranzo", `${SITE}/milano/tavolo-da-pranzo/`],
+      ["Tavolo da pranzo fisso", `${SITE}/milano/tavolo-da-pranzo-fisso/`],
+      ["Tavolo da pranzo allungabile", `${SITE}/milano/tavoli-trasformabili/tavolo-trasformabile-tavolo-allungabile/`],
+    ],
+  },
+  {
+    id: "divani-poltrone-pouf",
+    title: "Divani, poltrone e pouf",
+    href: `${SITE}/milano/divani-poltrone-e-pouf/`,
+    items: [
+      ["Divani", `${SITE}/milano/divani/`],
+      ["Divano con sedute scorrevoli", `${SITE}/milano/divani-letto/divani-con-sedute-scorrevoli/`],
+      ["Divano con meccanismo relax", `${SITE}/milano/divani-letto/divani-relax/`],
+      ["Divano con profondità ridotta", `${SITE}/milano/divano-con-profondita-ridotta/`],
+      ["Divano fisso senza meccanismi", `${SITE}/milano/divani-letto/divano-fisso-su-misura-artigianale/`],
+      ["Poltrone", `${SITE}/milano/poltrone-trasformabili/`],
+      ["Poltrone letto", `${SITE}/milano/poltrone-trasformabili/letto/`],
+      ["Poltrone relax", `${SITE}/milano/poltrone-trasformabili/relax/`],
+      ["Poltrone bergère", `${SITE}/milano/poltrone-trasformabili/bergere/`],
+      ["Poltrone fisse", `${SITE}/milano/poltrone-trasformabili/fisse/`],
+      ["Pouf", `${SITE}/milano/pouf/`],
+      ["Pouf letto", `${SITE}/milano/pouf/pouf-letto/`],
+      ["Pouf contenitore", `${SITE}/milano/pouf/pouf-contenitore/`],
+      ["Pouf design", `${SITE}/milano/pouf/pouf-design/`],
+    ],
+  },
+  {
+    id: "cucine",
     title: "Cucine",
     href: `${SITE}/milano/cucine/`,
     items: [
       ["Cucina a scomparsa", `${SITE}/milano/cucine/cucina-a-scomparsa/`],
-      ["Mini cucina monoblocco", `${SITE}/milano/cucine/mini-cucina-monoblocco/`],
       ["Cucina su misura", `${SITE}/milano/cucine/cucina-su-misura/`],
-      ["Cucina moderna", `${SITE}/milano/cucine/cucina-moderna/`],
       ["Cucina lineare", `${SITE}/milano/cucine/cucina-lineare/`],
+      ["Cucina moderna", `${SITE}/milano/cucine/cucina-moderna/`],
       ["Cucina classica", `${SITE}/milano/cucine/cucina-classica/`],
+      ["Mini cucina monoblocco a scomparsa", `${SITE}/milano/cucine/mini-cucina-monoblocco/`],
     ],
   },
   {
+    id: "zona-giorno",
+    title: "Zona giorno",
+    href: `${SITE}/milano/altro/mobili-per-soggiorno/`,
+    items: [
+      ["Parete attrezzata", `${SITE}/milano/parete-attrezzata/`],
+      ["Libreria e boiserie", `${SITE}/milano/altro/librerie-a-parete/`],
+      ["Mobile TV", `${SITE}/milano/mobile-tv/`],
+      ["Madia e credenza", `${SITE}/milano/madia-e-credenza/`],
+      ["Mobili ingresso", `${SITE}/milano/mobili-ingresso/`],
+      ["Scarpiere", `${SITE}/milano/altro/scarpiere/`],
+      ["Complementi d’arredo", `${SITE}/milano/complementi-arredo/`],
+    ],
+  },
+  {
+    id: "sedute",
+    title: "Sedute",
+    href: `${SITE}/milano/altro/sedute/`,
+    items: [
+      ["Sedie", `${SITE}/milano/sedie/`],
+      ["Sgabelli", `${SITE}/milano/sgabelli/`],
+      ["Poltroncine", `${SITE}/milano/poltroncine/`],
+    ],
+  },
+  {
+    id: "complementi",
+    title: "Complementi d’arredo",
+    href: `${SITE}/milano/complementi-arredo/`,
+    items: [
+      ["Caminetti bioetanolo", `${SITE}/milano/altro/caminetti-bioetanolo/`],
+      ["Quadri dipinti a mano", `${SITE}/milano/altro/quadri-dipinti-a-mano/`],
+      ["Lampadari moderni", `${SITE}/milano/altro/lampadari-moderni/`],
+      ["Specchiere e cornici", `${SITE}/milano/altro/specchiere/`],
+      ["Tappeti artigianali", `${SITE}/milano/altro/tappeti-artigianali/`],
+    ],
+  },
+  {
+    id: "zona-notte",
     title: "Zona notte",
     href: `${SITE}/milano/zona-notte/`,
     items: [
-      ["Camerette bambini", `${SITE}/milano/zona-notte/camerette-bambini/`],
+      ["Camere", `${SITE}/milano/zona-notte/camere/`],
+      ["Gruppo letto", `${SITE}/milano/gruppo-letto/`],
+      ["Comò e comodini", `${SITE}/milano/como-e-comodini/`],
+      ["Cassettiere e settimini", `${SITE}/milano/cassettiere-e-settimini/`],
+      ["Panca fondo letto", `${SITE}/milano/zona-notte/panca-fondo-letto/`],
+      ["Camerette", `${SITE}/milano/zona-notte/camerette/`],
       ["Armadi su misura", `${SITE}/milano/zona-notte/armadi-su-misura/`],
+      ["Armadio anta battente", `${SITE}/milano/zona-notte/armadi-su-misura/armadio-anta-battente/`],
+      ["Armadio anta scorrevole", `${SITE}/milano/zona-notte/armadi-su-misura/armadio-anta-scorrevole/`],
+      ["Cabina armadio su misura", `${SITE}/milano/zona-notte/armadi-su-misura/cabina-armadio-su-misura/`],
+      ["Letti", `${SITE}/milano/zona-notte/letti/`],
       ["Letti imbottiti", `${SITE}/milano/zona-notte/letti-imbottiti/`],
+      ["Letti in ferro battuto", `${SITE}/milano/zona-notte/letti-in-ferro-battuto/`],
       ["Letti in legno", `${SITE}/milano/zona-notte/letti-in-legno/`],
       ["Materassi e cuscini", `${SITE}/milano/zona-notte/materassi-e-cuscini/`],
+      ["Materasso", `${SITE}/milano/materasso/`],
+      ["Reti ortopediche", `${SITE}/milano/zona-notte/reti-ortopediche/`],
+      ["Rete ortopedica fissa", `${SITE}/milano/rete-ortopedica-fissa/`],
+      ["Rete ortopedica con movimento", `${SITE}/milano/rete-ortopedica-con-movimento/`],
     ],
   },
   {
-    title: "Altri ambienti",
-    href: `${SITE}/shop/`,
+    id: "bagni-lavanderie",
+    title: "Bagni e lavanderie",
+    href: `${SITE}/milano/bagni-e-lavanderie/`,
     items: [
-      ["Tavoli trasformabili", `${SITE}/milano/tavoli-trasformabili/`],
-      ["Consolle allungabili", `${SITE}/milano/tavoli-trasformabili/tavolo-trasformabile-consolle-allungabile/`],
-      ["Bagni e lavanderie", `${SITE}/milano/bagni-e-lavanderie/`],
-      ["Shop online", `${SITE}/shop/`],
+      ["Bagno", `${SITE}/milano/altro/bagni-su-misura/`],
+      ["Lavanderia", `${SITE}/milano/altro/bagni-su-misura/mobile-per-lavatrice/`],
     ],
+  },
+  {
+    id: "offerte",
+    title: "Offerte",
+    href: `${SITE}/offerte-letti-a-scomparsa-e-mobili-salvaspazio/`,
+    items: [],
   },
 ];
