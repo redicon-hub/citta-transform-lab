@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as MilanoDivaniLettoIndexRouteImport } from './routes/milano/divani-letto/index'
 import { Route as MilanoLettiAScomparsaIndexRouteImport } from './routes/milano/letti-a-scomparsa/index'
 import { Route as MilanoLettiAScomparsaLettoAScomparsaVerticaleRouteImport } from './routes/milano/letti-a-scomparsa/letto-a-scomparsa-verticale'
+import { Route as MilanoZonaNotteIndexRouteImport } from './routes/milano/zona-notte/index'
 import { Route as ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRouteImport } from './routes/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
 import { Route as ShopDivaniLettoDivaniLettoConMaterassoAltoDivanoLettoConMaterassoAltoModelloEllingtonTopMemoryH21CmRouteImport } from './routes/shop/divani-letto/divani-letto-con-materasso-alto/divano-letto-con-materasso-alto-modello-ellington-top-memory-h-21-cm'
 
@@ -38,6 +39,11 @@ const MilanoLettiAScomparsaLettoAScomparsaVerticaleRoute =
     path: '/milano/letti-a-scomparsa/letto-a-scomparsa-verticale',
     getParentRoute: () => rootRouteImport,
   } as any)
+const MilanoZonaNotteIndexRoute = MilanoZonaNotteIndexRouteImport.update({
+  id: '/milano/zona-notte/',
+  path: '/milano/zona-notte/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute =
   ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRouteImport.update({
     id: '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura': typeof ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute
   '/milano/divani-letto/': typeof MilanoDivaniLettoIndexRoute
   '/milano/letti-a-scomparsa/': typeof MilanoLettiAScomparsaIndexRoute
+  '/milano/zona-notte/': typeof MilanoZonaNotteIndexRoute
   '/shop/divani-letto/divani-letto-con-materasso-alto/divano-letto-con-materasso-alto-modello-ellington-top-memory-h-21-cm': typeof ShopDivaniLettoDivaniLettoConMaterassoAltoDivanoLettoConMaterassoAltoModelloEllingtonTopMemoryH21CmRoute
 }
 export interface FileRoutesByTo {
@@ -67,6 +74,7 @@ export interface FileRoutesByTo {
   '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura': typeof ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute
   '/milano/divani-letto': typeof MilanoDivaniLettoIndexRoute
   '/milano/letti-a-scomparsa': typeof MilanoLettiAScomparsaIndexRoute
+  '/milano/zona-notte': typeof MilanoZonaNotteIndexRoute
   '/shop/divani-letto/divani-letto-con-materasso-alto/divano-letto-con-materasso-alto-modello-ellington-top-memory-h-21-cm': typeof ShopDivaniLettoDivaniLettoConMaterassoAltoDivanoLettoConMaterassoAltoModelloEllingtonTopMemoryH21CmRoute
 }
 export interface FileRoutesById {
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura': typeof ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute
   '/milano/divani-letto/': typeof MilanoDivaniLettoIndexRoute
   '/milano/letti-a-scomparsa/': typeof MilanoLettiAScomparsaIndexRoute
+  '/milano/zona-notte/': typeof MilanoZonaNotteIndexRoute
   '/shop/divani-letto/divani-letto-con-materasso-alto/divano-letto-con-materasso-alto-modello-ellington-top-memory-h-21-cm': typeof ShopDivaniLettoDivaniLettoConMaterassoAltoDivanoLettoConMaterassoAltoModelloEllingtonTopMemoryH21CmRoute
 }
 export interface FileRouteTypes {
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
     | '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
     | '/milano/divani-letto/'
     | '/milano/letti-a-scomparsa/'
+    | '/milano/zona-notte/'
     | '/shop/divani-letto/divani-letto-con-materasso-alto/divano-letto-con-materasso-alto-modello-ellington-top-memory-h-21-cm'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
     | '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
     | '/milano/divani-letto'
     | '/milano/letti-a-scomparsa'
+    | '/milano/zona-notte'
     | '/shop/divani-letto/divani-letto-con-materasso-alto/divano-letto-con-materasso-alto-modello-ellington-top-memory-h-21-cm'
   id:
     | '__root__'
@@ -102,6 +113,7 @@ export interface FileRouteTypes {
     | '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
     | '/milano/divani-letto/'
     | '/milano/letti-a-scomparsa/'
+    | '/milano/zona-notte/'
     | '/shop/divani-letto/divani-letto-con-materasso-alto/divano-letto-con-materasso-alto-modello-ellington-top-memory-h-21-cm'
   fileRoutesById: FileRoutesById
 }
@@ -111,6 +123,7 @@ export interface RootRouteChildren {
   ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute: typeof ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute
   MilanoDivaniLettoIndexRoute: typeof MilanoDivaniLettoIndexRoute
   MilanoLettiAScomparsaIndexRoute: typeof MilanoLettiAScomparsaIndexRoute
+  MilanoZonaNotteIndexRoute: typeof MilanoZonaNotteIndexRoute
   ShopDivaniLettoDivaniLettoConMaterassoAltoDivanoLettoConMaterassoAltoModelloEllingtonTopMemoryH21CmRoute: typeof ShopDivaniLettoDivaniLettoConMaterassoAltoDivanoLettoConMaterassoAltoModelloEllingtonTopMemoryH21CmRoute
 }
 
@@ -144,6 +157,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MilanoLettiAScomparsaLettoAScomparsaVerticaleRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/milano/zona-notte/': {
+      id: '/milano/zona-notte/'
+      path: '/milano/zona-notte'
+      fullPath: '/milano/zona-notte/'
+      preLoaderRoute: typeof MilanoZonaNotteIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura': {
       id: '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
       path: '/shop/letti-a-scomparsa/letto-a-scomparsa-roma-componibile-su-misura'
@@ -169,6 +189,7 @@ const rootRouteChildren: RootRouteChildren = {
     ShopLettiAScomparsaLettoAScomparsaRomaComponibileSuMisuraRoute,
   MilanoDivaniLettoIndexRoute: MilanoDivaniLettoIndexRoute,
   MilanoLettiAScomparsaIndexRoute: MilanoLettiAScomparsaIndexRoute,
+  MilanoZonaNotteIndexRoute: MilanoZonaNotteIndexRoute,
   ShopDivaniLettoDivaniLettoConMaterassoAltoDivanoLettoConMaterassoAltoModelloEllingtonTopMemoryH21CmRoute:
     ShopDivaniLettoDivaniLettoConMaterassoAltoDivanoLettoConMaterassoAltoModelloEllingtonTopMemoryH21CmRoute,
 }

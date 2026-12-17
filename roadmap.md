@@ -46,3 +46,9 @@
 - [x] Rebuild the desktop panel: tabs, in-menu search, numbered collections, counts, photo box, closing strip.
 - [x] Rebuild the mobile menu full screen: icons, category → group → entries, search, fixed project button.
 - [x] Add the "Per esigenza" paths and verify desktop and mobile navigation.
+
+# Zona notte category preview
+- [x] Build the category at its original path with the wall-bed page visual style.
+- [x] Organize all approved subcategories into the four menu families with real imagery.
+- [x] Add a bounded product selection and direct consultation and showroom actions.
+- [x] Connect the menu and verify desktop and mobile navigation.

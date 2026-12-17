@@ -78,7 +78,7 @@ export function CategoryHeader({
   categoryLabel: string;
   onWallBedPage?: boolean;
 }) {
-  const initialGroup = categoryLabel === "Divani letto" ? "divani-letto" : "letti";
+  const initialGroup = categoryLabel === "Zona notte" ? "zona-notte" : categoryLabel === "Divani letto" ? "divani-letto" : "letti";
   const [menuOpen, setMenuOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [megaOpen, setMegaOpen] = useState(false);

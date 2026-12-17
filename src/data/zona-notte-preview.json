@@ -1,0 +1,66 @@
+{
+  "images": {
+    "https://artigianiincitta.it/milano/zona-notte/camerette/": "https://artigianiincitta.it/wp-content/uploads/2020/03/Cameretta-per-bambini-e-ragazzi-Modello-Dimensione-Modulo-e1584184310910.jpg",
+    "https://artigianiincitta.it/milano/zona-notte/letti/": "https://artigianiincitta.it/wp-content/uploads/2021/06/produzione-artigianale-su-misura-di-letti-imbottiti-personalizzabili-tessuto-similpelle-e-pelle.jpg",
+    "https://artigianiincitta.it/milano/zona-notte/mobili-da-notte/": "https://artigianiincitta.it/wp-content/uploads/2020/03/camera-da-letto-con-armadio-scorrevole-modello-aquileia-1.jpg",
+    "https://artigianiincitta.it/milano/zona-notte/armadi-su-misura/": "https://artigianiincitta.it/wp-content/uploads/2025/07/bridge-armadio-a-ponte-con-portale-passante-bagno.jpg",
+    "https://artigianiincitta.it/milano/zona-notte/camerette-bambini/": "https://artigianiincitta.it/wp-content/uploads/2020/03/Cameretta-per-bambini-e-ragazzi-Modello-Dimensione-Modulo-D-2.jpg",
+    "https://artigianiincitta.it/milano/zona-notte/panca-fondo-letto/": "https://artigianiincitta.it/wp-content/uploads/2025/07/panche-fondo-letto-artigianali-tessili-su-misura-e1752764617611.jpg",
+    "https://artigianiincitta.it/milano/zona-notte/camere/": "https://artigianiincitta.it/wp-content/uploads/2020/03/camera-da-letto-con-armadio-scorrevole-modello-torrevecchia-e1584184416149.jpg",
+    "https://artigianiincitta.it/milano/zona-notte/letti-imbottiti/": "https://artigianiincitta.it/wp-content/uploads/2021/05/Letto-contenitore-modello-Christel-da-lato-con-testata-imbottita.jpg",
+    "https://artigianiincitta.it/milano/zona-notte/materassi-e-cuscini/": "https://artigianiincitta.it/wp-content/uploads/2021/06/topper-memory-foam-artigianali-su-misura-personalizzabili-foto-sopra-materasso-con-lacci-interno-lastra-bugnata-grigia.jpg",
+    "https://artigianiincitta.it/milano/zona-notte/reti-ortopediche/": "https://artigianiincitta.it/wp-content/uploads/2021/10/reti-ortopediche-in-legno-massello-con-doghe-regolabili.jpg",
+    "https://artigianiincitta.it/milano/zona-notte/letti-in-ferro-battuto/": "https://artigianiincitta.it/wp-content/uploads/2023/05/Letto-in-ferro-battuto-Lillibet-ambientata-in-camera-da-letto.jpeg",
+    "https://artigianiincitta.it/milano/zona-notte/letti-in-legno/": "https://artigianiincitta.it/wp-content/uploads/2017/10/rete-ortopedica-in-legno-massello-con-doghe-regolabili-modello-vampy-foto-doppia-motorizzata-inserita-su-un-letto-con-materasso-memory.jpg"
+  },
+  "products": [
+    {
+      "name": "Letto con cassettoni Cortivo testiera contenitore e stile naturale",
+      "url": "https://artigianiincitta.it/shop/zona-notte/letti-in-legno/letto-con-cassettoni-cortivo-testiera-contenitore-e-stile-naturale/",
+      "image": "https://artigianiincitta.it/wp-content/uploads/2026/05/letto-con-cassettoni-cortivo-legno-artigianale-camera-country-300x300.jpg",
+      "price": "5.294,80 €"
+    },
+    {
+      "name": "Letto imbottito fisso Sovravia con testata geometrica di design",
+      "url": "https://artigianiincitta.it/shop/zona-notte/letti/letto-imbottito-fisso-sovravia-con-testata-geometrica-di-design/",
+      "image": "https://artigianiincitta.it/wp-content/uploads/2026/12/letto-matrimoniale-imbottito-sovravia-terracotta-300x300.webp",
+      "price": "3.904,00 €"
+    },
+    {
+      "name": "Sfera Letto Tondo Contenitore con Materasso Rotondo",
+      "url": "https://artigianiincitta.it/shop/zona-notte/letti-imbottiti/sfera-letto-tondo-contenitore-materasso-rotondo/",
+      "image": "https://artigianiincitta.it/wp-content/uploads/2026/05/sfera-letto-tondo-con-materasso-rotondo-contenitore-versione-fissa-e-aperta-300x300.jpg",
+      "price": "3.660,00 €"
+    },
+    {
+      "name": "Armadiatura a ponte passante elegante Bridge",
+      "url": "https://artigianiincitta.it/shop/zona-notte/armadi-su-misura/armadio-anta-battente/armadiatura-a-ponte-passante-elegante-bridge/",
+      "image": "https://artigianiincitta.it/wp-content/uploads/2025/07/bridge-armadio-a-ponte-con-portale-passante-bagno-300x300.jpg",
+      "price": ""
+    },
+    {
+      "name": "Armadio anta battente moderno Argo: stile essenziale e componibilità illimitata",
+      "url": "https://artigianiincitta.it/shop/zona-notte/armadi-su-misura/armadio-anta-battente/armadio-anta-battente-moderno-argo-stile-essenziale-e-componibilita-illimitata/",
+      "image": "https://artigianiincitta.it/wp-content/uploads/2025/07/Armadio-Argo-moderno-con-zona-studio-integrata-300x300.jpg",
+      "price": ""
+    },
+    {
+      "name": "Armadio anta scorrevole specchio dal design contemporaneo e funzionale Reflexia",
+      "url": "https://artigianiincitta.it/shop/zona-notte/armadi-su-misura/armadio-anta-scorrevole/armadio-anta-scorrevole-specchio-dal-design-contemporaneo-e-funzionale-reflexia/",
+      "image": "https://artigianiincitta.it/wp-content/uploads/2025/07/armadio-anta-scorrevole-specchio-reflexia-camera-300x300.jpg",
+      "price": ""
+    },
+    {
+      "name": "Armadio con cabina elegante e funzionale per la tua camera da letto Vega",
+      "url": "https://artigianiincitta.it/shop/zona-notte/armadi-su-misura/armadio-anta-battente/armadio-con-cabina-elegante-e-funzionale-per-la-tua-camera-da-letto-vega/",
+      "image": "https://artigianiincitta.it/wp-content/uploads/2025/07/cabina-angolare-armadio-vega-300x300.jpg",
+      "price": ""
+    },
+    {
+      "name": "Letto a Scomparsa singolo Modello Mai e Mansi",
+      "url": "https://artigianiincitta.it/shop/zona-notte/camerette/letto-a-scomparsa-singolo-mai-e-mansi/",
+      "image": "https://artigianiincitta.it/wp-content/uploads/2014/04/Composizione-cameretta-letto-trasformabile-Mai-e-Mansi-letti-chiusi-300x300.jpg",
+      "price": "2.321,66 € – 13.611,54 €"
+    }
+  ]
+}

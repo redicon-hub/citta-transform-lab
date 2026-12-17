@@ -267,7 +267,7 @@ export const megaMenuGroups: MegaMenuGroup[] = [
   {
     id: "zona-notte",
     title: "Zona notte",
-    href: `${M}/zona-notte/`,
+    href: "/milano/zona-notte/",
     sections: [
       {
         title: "Camere e complementi",
