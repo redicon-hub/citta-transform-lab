@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, Check, MapPin, Phone } from "lucide-react";
+import { useEffect, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { ArrowDown, ArrowRight, Check, ChevronDown, MapPin, Phone } from "lucide-react";
 import {
   CategoryCta,
   CategoryFooter,
@@ -14,6 +15,7 @@ import {
 import { megaMenuGroups, WALL_BED_PATH } from "@/data/site-categories";
 import preview from "@/data/zona-notte-preview.json";
 import showroom from "@/assets/showroom-arredo-salvaspazio-600mq-corsico-milano.webp.asset.json";
+import { cn } from "@/lib/utils";
 
 const UP = "https://artigianiincitta.it/wp-content/uploads";
 const HERO = `${UP}/2020/03/camera-da-letto-con-armadio-scorrevole-modello-torrevecchia-e1584184416149.jpg`;
@@ -61,6 +63,53 @@ export const Route = createFileRoute("/milano/zona-notte/")({
 });
 
 function NightZonePage() {
+  const [activeFamily, setActiveFamily] = useState(ids[0] ?? "");
+  const activeFamilyIndex = Math.max(0, ids.indexOf(activeFamily));
+
+  useEffect(() => {
+    let frame = 0;
+    const updateActiveFamily = () => {
+      frame = 0;
+      const readingLine = window.innerWidth >= 768 ? 260 : 290;
+      let current = ids[0] ?? "";
+      for (const id of ids) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= readingLine) current = id;
+      }
+      setActiveFamily(current);
+    };
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateActiveFamily);
+    };
+
+    updateActiveFamily();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const scrollToFamily = (id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    setActiveFamily(id);
+    window.history.replaceState(window.history.state, "", `#${id}`);
+    target.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start",
+    });
+  };
+
+  const handleFamilyClick = (event: ReactMouseEvent<HTMLAnchorElement>, id: string) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
+    event.preventDefault();
+    scrollToFamily(id);
+  };
+
   return (
     <div className="bg-background pb-[calc(76px+env(safe-area-inset-bottom))] text-foreground md:pb-0">
       <CategoryHeader categoryLabel="Zona notte" />
@@ -142,6 +191,10 @@ function NightZonePage() {
                 <a
                   key={family.title}
                   href={`#${ids[index]}`}
+                  onClick={(event) => {
+                    const id = ids[index];
+                    if (id) handleFamilyClick(event, id);
+                  }}
                   className="group flex flex-col border-2 border-ink/15 bg-warm-cream hover:border-warm-clay focus-visible:ring-2 focus-visible:ring-ink"
                 >
                   <div className="aspect-[4/3] overflow-hidden">
@@ -227,67 +280,79 @@ function NightZonePage() {
           </div>
         </section>
 
-        {families.map((family, index) => (
-          <section
-            key={family.title}
-            id={ids[index]}
-            aria-labelledby={`family-title-${index}`}
-            className="scroll-mt-36 border-b border-border px-6 py-14 md:px-16 md:py-24"
-          >
-            <div className="mx-auto max-w-[1600px]">
-              <Heading
-                number={`0${index + 2}`}
-                label="Le sottocategorie"
-                title={family.title}
-                text={descriptions[index]}
-                id={`family-title-${index}`}
-              />
-              <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {family.items.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className="group flex min-w-0 flex-col overflow-hidden border-2 border-ink/15 hover:border-ink focus-visible:ring-2 focus-visible:ring-warm-clay"
-                  >
-                    <div className="aspect-[16/9] overflow-hidden bg-secondary">
-                      <img
-                        src={imageByUrl[item.href] ?? familyImages[index]}
-                        alt=""
-                        width={800}
-                        height={450}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
-                      />
-                    </div>
-                    <div className="flex flex-1 items-center justify-between gap-4 p-5">
-                      <div className="min-w-0">
-                        <h3 className="text-lg font-bold leading-snug">{item.label}</h3>
-                        <p className="mt-2 text-sm text-muted-foreground">Esplora la collezione</p>
+        <div className="relative">
+          <FamilyNavigator
+            activeId={activeFamily}
+            activeIndex={activeFamilyIndex}
+            onSelect={handleFamilyClick}
+            onChange={scrollToFamily}
+          />
+          {families.map((family, index) => (
+            <section
+              key={family.title}
+              id={ids[index]}
+              aria-labelledby={`family-title-${index}`}
+              className="scroll-mt-[270px] border-b border-border px-6 py-14 md:scroll-mt-[240px] md:px-16 md:py-24"
+            >
+              <div className="mx-auto max-w-[1600px]">
+                <Heading
+                  number={`0${index + 2}`}
+                  label="Le sottocategorie"
+                  title={family.title}
+                  text={descriptions[index]}
+                  id={`family-title-${index}`}
+                />
+                <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {family.items.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="group flex min-w-0 flex-col overflow-hidden border-2 border-ink/15 hover:border-ink focus-visible:ring-2 focus-visible:ring-warm-clay"
+                    >
+                      <div className="aspect-[16/9] overflow-hidden bg-secondary">
+                        <img
+                          src={imageByUrl[item.href] ?? familyImages[index]}
+                          alt=""
+                          width={800}
+                          height={450}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                        />
                       </div>
-                      <ArrowRight
-                        size={24}
-                        aria-hidden="true"
-                        className="shrink-0 text-warm-clay"
-                      />
-                    </div>
-                  </a>
-                ))}
-              </div>
-              {index === 2 && (
-                <div className="mt-6 flex flex-col justify-between gap-4 border border-border bg-warm-cream p-6 md:flex-row md:items-center">
-                  <p className="text-lg font-bold">Cerchi un letto che liberi spazio di giorno?</p>
-                  <Link
-                    to="/milano/letti-a-scomparsa"
-                    className="inline-flex min-h-12 items-center gap-3 text-base font-bold underline underline-offset-4"
-                  >
-                    Scopri i letti a scomparsa
-                    <ArrowRight size={20} aria-hidden="true" />
-                  </Link>
+                      <div className="flex flex-1 items-center justify-between gap-4 p-5">
+                        <div className="min-w-0">
+                          <h3 className="text-lg font-bold leading-snug">{item.label}</h3>
+                          <p className="mt-2 text-sm text-muted-foreground">
+                            Esplora la collezione
+                          </p>
+                        </div>
+                        <ArrowRight
+                          size={24}
+                          aria-hidden="true"
+                          className="shrink-0 text-warm-clay"
+                        />
+                      </div>
+                    </a>
+                  ))}
                 </div>
-              )}
-            </div>
-          </section>
-        ))}
+                {index === 2 && (
+                  <div className="mt-6 flex flex-col justify-between gap-4 border border-border bg-warm-cream p-6 md:flex-row md:items-center">
+                    <p className="text-lg font-bold">
+                      Cerchi un letto che liberi spazio di giorno?
+                    </p>
+                    <Link
+                      to="/milano/letti-a-scomparsa"
+                      className="inline-flex min-h-12 items-center gap-3 text-base font-bold underline underline-offset-4"
+                    >
+                      Scopri i letti a scomparsa
+                      <ArrowRight size={20} aria-hidden="true" />
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </section>
+          ))}
+        </div>
 
         <section
           id="modelli"
@@ -389,6 +454,79 @@ function NightZonePage() {
       </main>
       <CategoryFooter base={WALL_BED_PATH} />
       <CategoryMobileBar />
+    </div>
+  );
+}
+
+function FamilyNavigator({
+  activeId,
+  activeIndex,
+  onSelect,
+  onChange,
+}: {
+  activeId: string;
+  activeIndex: number;
+  onSelect: (event: ReactMouseEvent<HTMLAnchorElement>, id: string) => void;
+  onChange: (id: string) => void;
+}) {
+  return (
+    <div className="sticky top-[133px] z-30 border-y border-border bg-warm-cream/95 px-5 py-3 shadow-sm backdrop-blur-md md:top-[129px] md:px-16 md:py-4">
+      <div className="mx-auto max-w-[1600px] md:grid md:grid-cols-[220px_minmax(0,1fr)] md:items-center md:gap-8">
+        <div className="mb-2 flex items-center justify-between gap-4 md:mb-0 md:block">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-warm-clay">
+            Cambia famiglia
+          </p>
+          <p className="text-xs font-bold text-muted-foreground md:mt-1">
+            {activeIndex + 1} di {families.length}
+          </p>
+        </div>
+
+        <div className="relative md:hidden">
+          <select
+            aria-label="Cambia famiglia"
+            value={activeId}
+            onChange={(event) => onChange(event.target.value)}
+            className="h-12 w-full appearance-none border-2 border-ink bg-background px-4 pr-11 text-base font-bold text-ink outline-hidden focus-visible:ring-2 focus-visible:ring-warm-clay"
+          >
+            {families.map((family, index) => {
+              const id = ids[index];
+              return id ? (
+                <option key={id} value={id}>
+                  {family.title}
+                </option>
+              ) : null;
+            })}
+          </select>
+          <ChevronDown
+            aria-hidden="true"
+            className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2"
+          />
+        </div>
+
+        <nav aria-label="Famiglie della zona notte" className="hidden gap-2 md:grid md:grid-cols-4">
+          {families.map((family, index) => {
+            const id = ids[index];
+            if (!id) return null;
+            const isActive = activeId === id;
+            return (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={(event) => onSelect(event, id)}
+                aria-current={isActive ? "location" : undefined}
+                className={cn(
+                  "flex min-h-12 items-center justify-center border-2 border-ink/20 px-3 py-2 text-center text-sm font-bold leading-snug transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-warm-clay",
+                  isActive
+                    ? "border-ink bg-ink text-warm-cream"
+                    : "bg-background text-ink hover:border-ink hover:bg-secondary",
+                )}
+              >
+                {family.title}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
     </div>
   );
 }
